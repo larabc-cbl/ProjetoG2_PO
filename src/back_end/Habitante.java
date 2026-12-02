@@ -1,0 +1,48 @@
+
+package back_end;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public abstract class Habitante extends Utilizador {
+    private String profissao;
+    private int missoesRealizadas;
+    private int descobertasRegistadas;
+    
+    // Método construtor
+    public Habitante(String nome, String email) {
+        super(nome, email);
+        this.missoesRealizadas = 0;
+        this.descobertasRegistadas = 0;
+    }
+    
+    // Métodos get e set
+    
+    public int getMissoesRealizadas() {
+        return missoesRealizadas;
+    }
+    
+    public int getDescobertasRegistadas() {
+        return descobertasRegistadas;
+    }
+    
+    public void setMissoesRealizadas(int missoesRealizadas) {
+        this.missoesRealizadas = missoesRealizadas;
+    }
+    
+    public void setDescobertasRegistadas(int descobertasRegistadas) {
+        this.descobertasRegistadas = descobertasRegistadas;
+    }
+    
+    
+    // Outros métodos
+    
+    public abstract String getProfissao();
+    
+    @Override
+    public String toString() {
+        return String.format("Profissão: %s | Missões: %d | Descobertas: %d",
+                    getProfissao(), missoesRealizadas, descobertasRegistadas);
+    } 
+    
+}
