@@ -8,11 +8,13 @@ public abstract class  Utilizador implements Serializable{
     private final int id; //é final pq o valor só pode ser atribuido 
     private String nome;
     private String email;
+    private String password;
 
-    public Utilizador(int id, String nome, String email) {
+    public Utilizador(int id, String nome, String email, String passaword) {
         this.id = id;
         this.nome = nome;
         this.email = email;
+        setPassword(password); //ou this.password = password;
     }
 
     public int getId() {
@@ -27,6 +29,10 @@ public abstract class  Utilizador implements Serializable{
         return email;
     }
 
+    public String getPassword() {
+        return password;
+    }
+
     public void setNome(String nome) {
         this.nome = nome;
     }
@@ -35,6 +41,17 @@ public abstract class  Utilizador implements Serializable{
     if(email == null || !email.contains("@"))
         throw new IllegalArgumentException("Email inválido.");
     this.email = email;
+    }
+
+    public void setPassword(String password) {
+        if(password == null || password.length() < 4)
+            throw new IllegalArgumentException("Palavra passe inválida. Deve ter no minimo 4 caracteres");
+        this.password = password;
+    }
+    
+    //verifica se a password inserida esta correta
+    public boolean passwordCorreta(String tentativa){
+        return password.equals(tentativa);
     }
     
     @Override

@@ -10,8 +10,8 @@ public abstract class Habitante extends Utilizador {
     private int descobertasRegistadas;
     
     // Método construtor
-    public Habitante(String nome, String email) {
-        super(nome, email);
+    public Habitante(int id, String nome, String email, String password) {
+        super(id, nome, email, password);
         this.missoesRealizadas = 0;
         this.descobertasRegistadas = 0;
     }

@@ -8,10 +8,10 @@ import java.util.List;
 public class Sistema implements Serializable {
     private static final long serialVersionUID = 1L; //verificar o que é isto
     
-    private List<Utilizador> utilizadores; // Guarda Habitantes, Gestores e Administradores numa única lista polimórfica
+    private MashMap<Utilizador> utilizadores; // Guarda Habitantes, Gestores e Administradores numa única lista polimórfica
     private List<Colonia> colonias;
-    private List<Missao> missoes;
-    private List<Descoberta> descobertas;
+    private <Missao> missoes;
+    private <Descoberta> descobertas;
     
     public Sistema(){
         this.utilizadores = new ArrayList<>();
@@ -24,7 +24,8 @@ public class Sistema implements Serializable {
     }
     
     //metodos 
-    
+    metodo registo utilizadores 
+            sempre que fizer registo aumentar id
     
     
     
