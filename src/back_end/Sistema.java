@@ -1,47 +1,137 @@
-
 package back_end;
 
 import java.io.Serializable;
+import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
-
+import java.util.Map;
 
 public class Sistema implements Serializable {
+
     private static final long serialVersionUID = 1L; //verificar o que é isto
-    
-    private MashMap<Utilizador> utilizadores; // Guarda Habitantes, Gestores e Administradores numa única lista polimórfica
-    private List<Colonia> colonias;
-    private <Missao> missoes;
-    private <Descoberta> descobertas;
-    
-    public Sistema(){
-        this.utilizadores = new ArrayList<>();
-        this.colonias = new ArrayList<>();
-        this.missoes = new ArrayList<>();
-        this.descobertas = new ArrayList<>();
-        
-        this.utilizadores.add(new Administrador("Admin Principal", "admin@colonia.pt", "admin123"));
-        // Administrador padrão para conseguires entrar na primeira vez que correres o programa
+
+    //mapa com id e entidade
+    private final Map<Integer, Utilizador> utilizadores = new HashMap<>();
+    private final Map<Integer, Colonia> colonias = new HashMap<>();
+    private final Map<Integer, Missao> missoes = new HashMap<>();
+    private final Map<Integer, Descoberta> descobertas = new HashMap<>();
+
+    //contador por tipo de entidade
+    private int proximoIdUtilizador = 1;
+    private int proximoIdColonia = 1;
+    private int proximoIdMissao = 1;
+    private int proximoIdDescoberta = 1;
+
+    public Sistema() {
+        int idAdmin = gerarIdUtilizador();
+        Administrador admin = new Administrador(idAdmin, "Admin Principal", "admin@principal.pt", "admin123");
+        this.utilizadores.put(idAdmin, admin);
     }
-    
-    //metodos 
-    metodo registo utilizadores 
-            sempre que fizer registo aumentar id
-    
-    
-    
+
+    //metodos
+    //gerar ids
+    private int gerarIdUtilizador() {
+        return proximoIdUtilizador++;
+    }
+
+    private int gerarIdColonia() {
+        return proximoIdColonia++;
+    }
+
+    private int gerarIdMissao() {
+        return proximoIdMissao++;
+    }
+
+    private int gerarIdDescoberta() {
+        return proximoIdDescoberta++;
+    }
+
+    //autenticar - coloquei mas nao sei se nao vamos fazezr interface
+    public Utilizador autenticar(String email, String password) throws SistemaException {
+        for (Utilizador u : utilizadores.values()) {
+            if (u.getEmail().equalsIgnoreCase(email.trim()) && u.passwordCorreta(password)) {
+                return u;
+            }
+        }
+        throw new SistemaException("Email ou password incorretos.");
+    }
+
+    //metodos de registo 
+    public void registarAdministrador(String nome, String email, String password) throws SistemaException {
+        verificarEmailDuplicado(email);
+        int id = gerarIdUtilizador();
+        utilizadores.put(id, new Administrador(id, nome, email, password));
+    }
+
+    public void registarGestor(String nome, String email, String password) throws SistemaException {
+        verificarEmailDuplicado(email);
+        int id = gerarIdUtilizador();
+        utilizadores.put(id, new Gestor(id, nome, email, password));
+    }
+
+    public void registarHabitante(Habitante novoHabitante) throws SistemaException {
+        verificarEmailDuplicado(novoHabitante.getEmail());
+        utilizadores.put(novoHabitante.getId(), novoHabitante);
+    }
+
+    private void verificarEmailDuplicado(String email) throws DuplicadoException {
+        for (Utilizador u : utilizadores.values()) {
+            if (u.getEmail().equalsIgnoreCase(email)) {
+                throw new DuplicadoException("Já existe um utilizador registado com esse email.");
+            }
+        }
+    }
+
+    public void registarColonia(String nome, String planeta) throws DuplicadoException {
+        for (Colonia c : colonias.values()) {
+            if (c.getNomeColonia().equalsIgnoreCase(nome) && c.getPlaneta().equalsIgnoreCase(planeta)) {
+                throw new DuplicadoException("Já existe uma colonia com este nome neste planeta");
+            }
+        }
+        int id = gerarIdColonia();
+        colonias.put(id, new Colonia(id, nome, planeta));
+    }
+
+    public void registarMissao(String designacao, String objetivo, Gestor gestorResp) throws DuplicadoException {
+        for (Missao m : missoes.values()) {
+            if (m.getDesignacao().equalsIgnoreCase(designacao)) {
+                throw new DuplicadoException("Já existe uma colonia com essa designação");
+            }
+        }
+        int id = gerarIdMissao();
+        Missao novaMissao = new Missao(id, designacao, objetivo, gestorResp);
+        missoes.put(id, novaMissao);
+
+        //Associa também a missão à lista do gestor responsável
+        //if (gestorResp!= null) 
+          //  gestorResp.adicionarMissao(novaMissao);
+    }
+
+    public void registarDescoberta(Missao missao, Habitante responsavel, String tipo, String descricao, LocalDate data) throws DuplicadoException {
+        int id = gerarIdDescoberta();
+        Descoberta novaDescoberta = new Descoberta(id, missao, responsavel, tipo, descricao, data);
+        descobertas.put(id, novaDescoberta);
+
+        //Associa também a descoberta ao histórico do habitante
+        //if(responsavel != null)
+           // responsavel.getDescobertasRegistadas().add(novaDescoberta);
+    }
+
     //getters das listas
-    public List<Utilizador> getUtilizadores() { 
-         return utilizadores; 
-     }
+    public List<Utilizador> getUtilizadores() {
+        return new ArrayList<>(utilizadores.values());
+    }
+
     public List<Colonia> getColonias() {
-        return colonias; 
+        return new ArrayList<>(colonias.values());
     }
-    public List<Missao> getMissoes() { 
-        return missoes; 
+
+    public List<Missao> getMissoes() {
+        return new ArrayList<>(missoes.values());
     }
+
     public List<Descoberta> getDescobertas() {
-        return descobertas; 
+        return new ArrayList<>(descobertas.values());
     }
-    
 }

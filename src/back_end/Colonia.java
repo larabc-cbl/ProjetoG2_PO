@@ -13,22 +13,22 @@ public class Colonia implements Serializable {
     private List<Habitante> habitantes;
     private List<Gestor> gestores;
     private List<Missao> missoes;
-    
-    
-    
-    // Método construtor
-    public Colonia(String nomeColonia, String planeta) {
-        setNomeColonia(nomeColonia);
-        setPlaneta(planeta);
-        this.habitantes = new List<>;
-        this.gestores = new List<>;
-        this.missoes = new List<>;
+
+    public Colonia(int idColonia, String nomeColonia, String planeta) {
+        this.idColonia = idColonia;
+        this.nomeColonia = nomeColonia;
+        this.planeta = planeta;
+        this.missoesConcluidas = 0;
+        this.habitantes = new ArrayList<>();
+        this.gestores = new ArrayList<>();
+        this.missoes = new ArrayList<>();
     }
-    
-    
-    
+
     // Métodos get e set
-    
+    public int getIdColonia() {
+        return idColonia;
+    }
+
     public String getNomeColonia() {
         return nomeColonia;
     }
@@ -52,8 +52,7 @@ public class Colonia implements Serializable {
     public List<Missao> getMissoes() {
         return missoes;
     }
-    
-    
+
     public void setNomeColonia(String nomeColonia) {
         this.nomeColonia = nomeColonia;
     }
@@ -65,15 +64,6 @@ public class Colonia implements Serializable {
     public void setMissoesConcluidas(int missoesConcluidas) {
         this.missoesConcluidas = missoesConcluidas;
     }
-    
-    
-    
+
     // Outros métodos
-    
-    
-    
-    
-    
-    
-    
 }

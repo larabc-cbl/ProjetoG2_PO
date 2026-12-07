@@ -1,6 +1,4 @@
-
 package back_end;
-
 
 public class SistemaException extends Exception {
 
@@ -10,5 +8,5 @@ public class SistemaException extends Exception {
     public SistemaException(String mensagem) {
         super(mensagem);
     }
-    
+
 }

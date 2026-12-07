@@ -1,35 +1,38 @@
-
 package back_end;
 
 import java.io.Serializable;
 import java.time.LocalDate;
 
-public class Descoberta implements Serializable{
+public class Descoberta implements Serializable {
+
     private final int idDesc;
     private Missao missaoAssociada;
-    private Habitante habResponsabel;
+    private Habitante habResponsavel;
     private String tipo;
     private String descricao;
     private LocalDate data;
-    
-    
-    
+
     // Método construtor
-    
-    public Descoberta() {
-        
+    public Descoberta(int idDesc, Missao missaoAssociada, Habitante habResponsavel, String tipo, String descricao, LocalDate data) {
+        this.idDesc = idDesc;
+        this.missaoAssociada = missaoAssociada;
+        this.habResponsavel = habResponsavel;
+        this.tipo = tipo;
+        this.descricao = descricao;
+        this.data = data;
     }
-    
-    
-    
-    // Métodos get e set
-    
+
+    // Métodos get e set   
+    public int getIdDesc() {
+        return idDesc;
+    }
+
     public Missao getMissaoAssociada() {
         return missaoAssociada;
     }
 
-    public Habitante getHabResponsabel() {
-        return habResponsabel;
+    public Habitante getHabResponsavel() {
+        return habResponsavel;
     }
 
     public String getTipo() {
@@ -55,18 +58,6 @@ public class Descoberta implements Serializable{
     public void setData(LocalDate data) {
         this.data = data;
     }
-    
-    
-    
+
     // Outros métodos
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
 }

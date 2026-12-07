@@ -5,14 +5,14 @@ import java.io.Serializable;
 //O implements Serializable funciona como um "selo" que autoriza o Java a converter os teus objetos 
 //(como o Sistema, as colónias, os habitantes e as missões) numa sequência de bytes para 
 //serem gravados num ficheiro no disco rígido e recuperados mais tarde.
+public abstract class Utilizador implements Serializable {
 
-public abstract class  Utilizador implements Serializable{
     private final int id; //é final pq o valor só pode ser atribuido 
     private String nome;
     private String email;
     private String password;
 
-    public Utilizador(int id, String nome, String email, String passaword) {
+    public Utilizador(int id, String nome, String email, String password) {
         this.id = id;
         this.nome = nome;
         this.email = email;
@@ -40,26 +40,28 @@ public abstract class  Utilizador implements Serializable{
     }
 
     public void setEmail(String email) {
-    if(email == null || !email.contains("@"))
-        throw new IllegalArgumentException("Email inválido.");
-    this.email = email;
+        if (email == null || !email.contains("@")) {
+            throw new IllegalArgumentException("Email inválido.");
+        }
+        this.email = email;
     }
 
     public void setPassword(String password) {
-        if(password == null || password.length() < 4)
+        if (password == null || password.length() < 4) {
             throw new IllegalArgumentException("Palavra passe inválida. Deve ter no minimo 4 caracteres");
+        }
         this.password = password;
     }
-    
+
     //verifica se a password inserida esta correta
-    public boolean passwordCorreta(String tentativa){
+    public boolean passwordCorreta(String tentativa) {
         return password.equals(tentativa);
     }
-    
+
     @Override
     public String toString() {
         return String.format("Id: % | Nome: %s, Email: %s",
                 id, nome, email);
-    }    
-    
+    }
+
 }

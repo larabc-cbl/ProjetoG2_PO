@@ -1,41 +1,38 @@
-
 package back_end;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class Gestor extends Utilizador {
-    private String missao;
-    private int missoesSupervisionadas;
-   
+
+    private List<Missao> missoesSupervisionadas;
+
     // Método construtor
-    public Gestor(String nome, String email, String passaword){
-        super(nome, email, password);
-        this.missoesSupervisionadas = 0;
+    public Gestor(int id, String nome, String email, String password) {
+        super(id, nome, email, password);
+        this.missoesSupervisionadas = new ArrayList<>();
     }
-   
+
     // Métodos get e set
-    public int getMissoesSupervisionadas() {
+    public List<Missao> getMissoesSupervisionadas() {
         return missoesSupervisionadas;
     }
 
-    public void setMissoesSupervisionadas(int missoesSupervisionadas) {
-        this.missoesSupervisionadas = missoesSupervisionadas;
+    //devolve o numero de missoes supervisionadas
+    public int getNumeroMissoesSupervisionadas() {
+        return missoesSupervisionadas.size();
     }
-    
+
     // Outros métodos
     public void criarMissao() {
-       
+
     }
-   
-    public String atualizarMissao() {
+
+    /*public String atualizarMissao() {
         
-    }
-    
-    
-    
+    }*/
     @Override
     public String toString() {
-       return "MissoesSupervisionadas:" + missoesSupervisionadas;    
+        return "MissoesSupervisionadas:" + missoesSupervisionadas.size();
     }
 }

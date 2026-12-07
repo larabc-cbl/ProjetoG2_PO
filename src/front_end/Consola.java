@@ -1,13 +1,12 @@
-
 package front_end;
 
 import java.util.Scanner;
 
 public class Consola {
-    
+
     private final Scanner scanner = new Scanner(System.in);
 
-    public void escrever(String mensagem) { 
+    public void escrever(String mensagem) {
         System.out.println(mensagem);
     }
 
@@ -16,7 +15,7 @@ public class Consola {
     }
 
     //escreve mensagem na consola e depois le o que a pessoa escreveu
-    public String lerString(String mensagem) { 
+    public String lerString(String mensagem) {
         escrever(mensagem);
         return scanner.nextLine();
     }
