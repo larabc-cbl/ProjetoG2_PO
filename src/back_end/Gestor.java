@@ -9,8 +9,8 @@ public class Gestor extends Utilizador {
     private int missoesSupervisionadas;
    
     // Método construtor
-    public Gestor(String nome, String email){
-        super(nome, email);
+    public Gestor(String nome, String email, String passaword){
+        super(nome, email, password);
         this.missoesSupervisionadas = 0;
     }
    
@@ -32,7 +32,6 @@ public class Gestor extends Utilizador {
         
     }
     
-    public 
     
     
     @Override

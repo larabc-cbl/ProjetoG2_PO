@@ -1,5 +1,7 @@
 package back_end;
 
+import java.io.Serializable;
+
 //O implements Serializable funciona como um "selo" que autoriza o Java a converter os teus objetos 
 //(como o Sistema, as colónias, os habitantes e as missões) numa sequência de bytes para 
 //serem gravados num ficheiro no disco rígido e recuperados mais tarde.
