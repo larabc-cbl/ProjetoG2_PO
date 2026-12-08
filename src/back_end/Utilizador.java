@@ -1,6 +1,7 @@
 package back_end;
 
 import java.io.Serializable;
+import java.util.Objects;
 
 //O implements Serializable funciona como um "selo" que autoriza o Java a converter os teus objetos 
 //(como o Sistema, as colónias, os habitantes e as missões) numa sequência de bytes para 
@@ -14,8 +15,8 @@ public abstract class Utilizador implements Serializable {
 
     public Utilizador(int id, String nome, String email, String password) {
         this.id = id;
-        this.nome = nome;
-        this.email = email;
+        this.nome = nome; //ou setNome(nome) para ninguem criar utilizador sem nome
+        this.email = email; //ou setEmail(email) para ninguem criar utilizador com email sem @
         setPassword(password); //ou this.password = password;
     }
 
@@ -79,7 +80,7 @@ public abstract class Utilizador implements Serializable {
     
     @Override
     public String toString() {
-        return String.format("Id: % | Nome: %s, Email: %s",
+        return String.format("Id: %d | Nome: %s, Email: %s",
                 id, nome, email);
     }
 
