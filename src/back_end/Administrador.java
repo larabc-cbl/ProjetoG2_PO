@@ -8,4 +8,11 @@ public class Administrador extends Utilizador {
     }
 
     // Outros métodos
+    @Override
+
+    @Override
+    public String toString() {
+        return "[Administrador] " super.toString();
+    }
+    
 }

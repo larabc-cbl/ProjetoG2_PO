@@ -10,18 +10,18 @@ public class Colonia implements Serializable {
     private String nomeColonia;
     private String planeta;
     private int missoesConcluidas;
-    private List<Habitante> habitantes;
-    private List<Gestor> gestores;
-    private List<Missao> missoes;
+    private List<Habitante> arrayHabitantes;
+    private List<Gestor> arrayGestores;
+    private List<Missao> arrayMissoes;
 
     public Colonia(int idColonia, String nomeColonia, String planeta) {
         this.idColonia = idColonia;
         this.nomeColonia = nomeColonia;
         this.planeta = planeta;
         this.missoesConcluidas = 0;
-        this.habitantes = new ArrayList<>();
-        this.gestores = new ArrayList<>();
-        this.missoes = new ArrayList<>();
+        this.arrayHabitantes = new ArrayList<>();
+        this.arrayGestores = new ArrayList<>();
+        this.arrayMissoes = new ArrayList<>();
     }
 
     // Métodos get e set
@@ -42,15 +42,15 @@ public class Colonia implements Serializable {
     }
 
     public List<Habitante> getHabitantes() {
-        return habitantes;
+        return arrayHabitantes;
     }
 
     public List<Gestor> getGestores() {
-        return gestores;
+        return arrayGestores;
     }
 
     public List<Missao> getMissoes() {
-        return missoes;
+        return arrayMissoes;
     }
 
     public void setNomeColonia(String nomeColonia) {

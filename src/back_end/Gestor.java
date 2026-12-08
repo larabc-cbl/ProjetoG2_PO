@@ -5,34 +5,38 @@ import java.util.List;
 
 public class Gestor extends Utilizador {
 
-    private List<Missao> missoesSupervisionadas;
+    private List<Missao> arrayMissoesSupervisionadas;
 
     // Método construtor
     public Gestor(int id, String nome, String email, String password) {
         super(id, nome, email, password);
-        this.missoesSupervisionadas = new ArrayList<>();
+        this.arrayMissoesSupervisionadas = new ArrayList<>();
     }
 
     // Métodos get e set
     public List<Missao> getMissoesSupervisionadas() {
-        return missoesSupervisionadas;
+        return arrayMissoesSupervisionadas;
     }
 
     //devolve o numero de missoes supervisionadas
-    public int getNumeroMissoesSupervisionadas() {
-        return missoesSupervisionadas.size();
+    public int getNumMissoesSupervisionadas() {
+        return arrayMissoesSupervisionadas.size();
     }
 
     // Outros métodos
-    public void criarMissao() {
-
+    public void adicionarMissaoSupervisionada(Missao missao) {
+        if(missao != null && !arrayMissoesSupervisionadas.contains(missao))
+            arrayMissoesSupervisionadas.add(missao);
     }
-
-    /*public String atualizarMissao() {
-        
-    }*/
+    
+    public void removerMissaoSupervisionada(Missao missao) {
+        arrayMissoesSupervisionadas.remove(missao);
+    }
+    
+    
     @Override
     public String toString() {
-        return "MissoesSupervisionadas:" + missoesSupervisionadas.size();
+        return String.format("[Gestor] %s | Missoes Supervisionadas: %d", 
+                super.toString(),getNumMissoesSupervisionadas());
     }
 }

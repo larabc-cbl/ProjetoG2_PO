@@ -8,16 +8,16 @@ public abstract class Habitante extends Utilizador {
     private String profissao;
     private int missoesRealizadas;
     private int descobertasRegistadas;
-    private List<Missao> missoes;
-    private List<Descoberta> descobertas;
+    private List<Missao> arrayMissoes;
+    private List<Descoberta> arrayDescobertas;
 
     // Método construtor
     public Habitante(int id, String nome, String email, String password) {
         super(id, nome, email, password);
         this.missoesRealizadas = 0;
         this.descobertasRegistadas = 0;
-        this.missoes = new ArrayList<>();
-        this.descobertas = new ArrayList<>();
+        this.arrayMissoes = new ArrayList<>();
+        this.arrayDescobertas = new ArrayList<>();
     }
 
     // Métodos get e set
@@ -30,11 +30,11 @@ public abstract class Habitante extends Utilizador {
     }
 
     public List<Missao> getMissoes() {
-        return missoes;
+        return arrayMissoes;
     }
 
     public List<Descoberta> getDescobertas() {
-        return descobertas;
+        return arrayDescobertas;
     }
 
     public void setMissoesRealizadas(int missoesRealizadas) {
@@ -46,6 +46,17 @@ public abstract class Habitante extends Utilizador {
     }
 
     // Outros métodos
+    public void registarMissaoRealizada(Missao missao) {
+        if(missao != null && !arrayMissoes.contains(missao))
+            arrayMissoes.add(missao);
+    }
+    
+    public void registarDescoberta(Descoberta descoberta) {
+        if(descoberta != null && !arrayDescobertas.contains(descoberta))
+            arrayDescobertas.add(descoberta);
+    }
+    
+    
     public abstract String getProfissao();
 
     @Override

@@ -6,7 +6,7 @@ import java.io.Serializable;
 //(como o Sistema, as colónias, os habitantes e as missões) numa sequência de bytes para 
 //serem gravados num ficheiro no disco rígido e recuperados mais tarde.
 public abstract class Utilizador implements Serializable {
-
+    
     private final int id; //é final pq o valor só pode ser atribuido 
     private String nome;
     private String email;
@@ -34,8 +34,12 @@ public abstract class Utilizador implements Serializable {
     public String getPassword() {
         return password;
     }
+    
 
     public void setNome(String nome) {
+        if(nome == null) {
+            throw new IllegalArgumentException("O nome nao pode estar vazio");
+        }
         this.nome = nome;
     }
 
@@ -57,7 +61,22 @@ public abstract class Utilizador implements Serializable {
     public boolean passwordCorreta(String tentativa) {
         return password.equals(tentativa);
     }
-
+    
+    // Outros métodos
+    @Override
+    public boolean equals(Object o) {
+        if(this == o)
+            return true;
+        if(!(o instanceof Utilizador outro))
+            return false;
+        return id == outro.id || Objects.equals(email, outro.email);
+    }
+    
+    @Override
+    public int hashCode() {
+        return Objects.hash(id, email);
+    }
+    
     @Override
     public String toString() {
         return String.format("Id: % | Nome: %s, Email: %s",
