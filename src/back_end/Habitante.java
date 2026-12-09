@@ -12,7 +12,7 @@ public abstract class Habitante extends Utilizador {
     private List<Descoberta> arrayDescobertas;
 
     // Método construtor
-    public Habitante(int id, String nome, String email, String password) {
+    public Habitante(int id, String nome, String email, String password) throws SistemaException {
         super(id, nome, email, password);
         this.missoesRealizadas = 0;
         this.descobertasRegistadas = 0;
