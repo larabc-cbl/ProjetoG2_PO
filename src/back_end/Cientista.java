@@ -1,5 +1,4 @@
 package back_end;
-import back_end.SistemaException;
 
 public class Cientista extends Habitante {
 
