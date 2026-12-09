@@ -1,11 +1,12 @@
 package back_end;
+import back_end.SistemaException;
 
 public class Cientista extends Habitante {
 
     private String areaCientifica;
 
     // Método construtor
-    public Cientista(int id, String nome, String email, String password, String areaCientifica) {
+    public Cientista(int id, String nome, String email, String password, String areaCientifica) throws SistemaException {
         super(id, nome, email, password);
         setAreaCientifica(areaCientifica);
     }
@@ -15,9 +16,9 @@ public class Cientista extends Habitante {
         return areaCientifica;
     }
 
-    public void setAreaCientifica(String areaCientifica) {
+    public void setAreaCientifica(String areaCientifica) throws SistemaException {
         if (areaCientifica == null) {
-            throw new IllegalArgumentException("A area cientifica e obrigatoria.");
+            throw new SistemaException("A area cientifica e obrigatoria.");
         }
         this.areaCientifica = areaCientifica;
     }

@@ -25,18 +25,18 @@ public class Gestor extends Utilizador {
 
     // Outros métodos
     public void adicionarMissaoSupervisionada(Missao missao) {
-        if(missao != null && !arrayMissoesSupervisionadas.contains(missao))
+        if (missao != null && !arrayMissoesSupervisionadas.contains(missao)) {
             arrayMissoesSupervisionadas.add(missao);
+        }
     }
-    
+
     public void removerMissaoSupervisionada(Missao missao) {
         arrayMissoesSupervisionadas.remove(missao);
     }
-    
-    
+
     @Override
     public String toString() {
-        return String.format("[Gestor] %s | Missoes Supervisionadas: %d", 
-                super.toString(),getNumMissoesSupervisionadas());
+        return String.format("[Gestor] %s | Missoes Supervisionadas: %d",
+                super.toString(), getNumMissoesSupervisionadas());
     }
 }

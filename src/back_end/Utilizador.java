@@ -7,19 +7,21 @@ import java.util.Objects;
 //(como o Sistema, as colónias, os habitantes e as missões) numa sequência de bytes para 
 //serem gravados num ficheiro no disco rígido e recuperados mais tarde.
 public abstract class Utilizador implements Serializable {
-    
+
     private final int id; //é final pq o valor só pode ser atribuido 
     private String nome;
     private String email;
     private String password;
 
-    public Utilizador(int id, String nome, String email, String password) {
+    // Método construtor
+    public Utilizador(int id, String nome, String email, String password) throws SistemaException {
         this.id = id;
-        this.nome = nome; //ou setNome(nome) para ninguem criar utilizador sem nome
-        this.email = email; //ou setEmail(email) para ninguem criar utilizador com email sem @
-        setPassword(password); //ou this.password = password;
+        setNome(nome);
+        setEmail(email);
+        setPassword(password);
     }
 
+    // Métodos get e set
     public int getId() {
         return id;
     }
@@ -35,25 +37,24 @@ public abstract class Utilizador implements Serializable {
     public String getPassword() {
         return password;
     }
-    
 
-    public void setNome(String nome) {
-        if(nome == null) {
-            throw new IllegalArgumentException("O nome nao pode estar vazio");
+    public void setNome(String nome) throws SistemaException {
+        if (nome == null) {
+            throw new SistemaException("O nome nao pode estar vazio");
         }
         this.nome = nome;
     }
 
-    public void setEmail(String email) {
+    public void setEmail(String email) throws SistemaException {
         if (email == null || !email.contains("@")) {
-            throw new IllegalArgumentException("Email inválido.");
+            throw new SistemaException("Email inválido.");
         }
         this.email = email;
     }
 
-    public void setPassword(String password) {
+    public void setPassword(String password) throws SistemaException {
         if (password == null || password.length() < 4) {
-            throw new IllegalArgumentException("Palavra passe inválida. Deve ter no minimo 4 caracteres");
+            throw new SistemaException("Palavra passe inválida. Deve ter no minimo 4 caracteres");
         }
         this.password = password;
     }
@@ -62,22 +63,24 @@ public abstract class Utilizador implements Serializable {
     public boolean passwordCorreta(String tentativa) {
         return password.equals(tentativa);
     }
-    
+
     // Outros métodos
     @Override
     public boolean equals(Object o) {
-        if(this == o)
+        if (this == o) {
             return true;
-        if(!(o instanceof Utilizador outro))
+        }
+        if (!(o instanceof Utilizador outro)) {
             return false;
+        }
         return id == outro.id || Objects.equals(email, outro.email);
     }
-    
+
     @Override
     public int hashCode() {
         return Objects.hash(id, email);
     }
-    
+
     @Override
     public String toString() {
         return String.format("Id: %d | Nome: %s, Email: %s",

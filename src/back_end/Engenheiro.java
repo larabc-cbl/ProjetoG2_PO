@@ -5,7 +5,7 @@ public class Engenheiro extends Habitante {
     private String especialidadeTecnica;
 
     // Método construtor
-    public Engenheiro(int id, String nome, String email, String password, String especialidadeTecnica) {
+    public Engenheiro(int id, String nome, String email, String password, String especialidadeTecnica) throws SistemaException {
         super(id, nome, email, password);
         setEspecialidadeTecnica(especialidadeTecnica);
     }
@@ -15,9 +15,9 @@ public class Engenheiro extends Habitante {
         return especialidadeTecnica;
     }
 
-    public void setEspecialidadeTecnica(String especialidadeTecnica) {
+    public void setEspecialidadeTecnica(String especialidadeTecnica) throws SistemaException{
         if (especialidadeTecnica == null) {
-            throw new IllegalArgumentException("A especialidade tecnica e obrigatoria.");
+            throw new SistemaException("A especialidade tecnica e obrigatoria.");
         }
         this.especialidadeTecnica = especialidadeTecnica;
     }
