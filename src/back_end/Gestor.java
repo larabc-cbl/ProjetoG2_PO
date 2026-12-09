@@ -8,7 +8,7 @@ public class Gestor extends Utilizador {
     private List<Missao> arrayMissoesSupervisionadas;
 
     // Método construtor
-    public Gestor(int id, String nome, String email, String password) {
+    public Gestor(int id, String nome, String email, String password) throws SistemaException {
         super(id, nome, email, password);
         this.arrayMissoesSupervisionadas = new ArrayList<>();
     }
