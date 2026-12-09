@@ -66,4 +66,6 @@ public class Colonia implements Serializable {
     }
 
     // Outros métodos
+    
+    
 }

@@ -65,4 +65,6 @@ public class Missao implements Serializable {
     }
 
     // Outros métodos
+    
+    
 }
