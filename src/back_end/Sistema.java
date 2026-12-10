@@ -9,8 +9,6 @@ import java.util.Map;
 
 public class Sistema implements Serializable {
 
-    private static final long serialVersionUID = 1L; //verificar o que é isto
-
     //mapa com id e entidade
     private final Map<Integer, Utilizador> utilizadores = new HashMap<>();
     private final Map<Integer, Colonia> colonias = new HashMap<>();
@@ -23,7 +21,7 @@ public class Sistema implements Serializable {
     private int proximoIdMissao = 1;
     private int proximoIdDescoberta = 1;
 
-    public Sistema() {
+    public Sistema() throws SistemaException {
         int idAdmin = gerarIdUtilizador();
         Administrador admin = new Administrador(idAdmin, "Admin Principal", "admin@principal.pt", "admin123");
         this.utilizadores.put(idAdmin, admin);
@@ -47,11 +45,15 @@ public class Sistema implements Serializable {
         return proximoIdDescoberta++;
     }
 
-    //autenticar - coloquei mas nao sei se nao vamos fazezr interface
-    public Utilizador autenticar(String email, String password) throws SistemaException {
-        for (Utilizador u : utilizadores.values()) {
-            if (u.getEmail().equalsIgnoreCase(email.trim()) && u.passwordCorreta(password)) {
-                return u;
+    public Autenticavel autenticar(String email, String password) throws SistemaException {
+        if (email != null && password != null) {
+            for (Utilizador u : utilizadores.values()) {
+                if (u instanceof Autenticavel aut
+                        && aut.getEmail() != null
+                        && aut.getEmail().equalsIgnoreCase(email)
+                        && aut.autenticar(password)) {
+                    return aut;
+                }
             }
         }
         throw new SistemaException("Email ou password incorretos.");
@@ -64,15 +66,27 @@ public class Sistema implements Serializable {
         utilizadores.put(id, new Administrador(id, nome, email, password));
     }
 
-    public void registarGestor(String nome, String email, String password) throws SistemaException {
+    public void registarGestor(String nome, String email, String password, Colonia colonia) throws SistemaException {
         verificarEmailDuplicado(email);
         int id = gerarIdUtilizador();
-        utilizadores.put(id, new Gestor(id, nome, email, password));
+        Gestor novoGestor = new Gestor(id, nome, email, password);
+        utilizadores.put(id, novoGestor);
+
+        if (colonia != null && !colonia.getGestores().contains(novoGestor)) {
+            colonia.getGestores().add(novoGestor);
+        }
     }
 
-    public void registarHabitante(Habitante novoHabitante) throws SistemaException {
+    public void registarHabitante(Habitante novoHabitante, Colonia colonia) throws SistemaException {
+        if (novoHabitante == null) {
+            throw new SistemaException("Habitante inválido.");
+        }
         verificarEmailDuplicado(novoHabitante.getEmail());
         utilizadores.put(novoHabitante.getId(), novoHabitante);
+
+        if (colonia != null && !colonia.getHabitantes().contains(novoHabitante)) {
+            colonia.getHabitantes().add(novoHabitante);
+        }
     }
 
     private void verificarEmailDuplicado(String email) throws DuplicadoException {
@@ -105,7 +119,7 @@ public class Sistema implements Serializable {
 
         //Associa também a missão à lista do gestor responsável
         //if (gestorResp!= null) 
-          //  gestorResp.adicionarMissao(novaMissao);
+        //  gestorResp.adicionarMissao(novaMissao);
     }
 
     public void registarDescoberta(Missao missao, Habitante responsavel, String tipo, String descricao, LocalDate data) throws DuplicadoException {
@@ -115,7 +129,7 @@ public class Sistema implements Serializable {
 
         //Associa também a descoberta ao histórico do habitante
         //if(responsavel != null)
-           // responsavel.getDescobertasRegistadas().add(novaDescoberta);
+        // responsavel.getDescobertasRegistadas().add(novaDescoberta);
     }
 
     //getters das listas
