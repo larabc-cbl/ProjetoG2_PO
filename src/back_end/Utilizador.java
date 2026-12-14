@@ -16,9 +16,9 @@ public abstract class Utilizador implements Autenticavel, Serializable {
     // Método construtor
     public Utilizador(int id, String nome, String email, String password) throws SistemaException {
         this.id = id;
-        setNome(nome);
-        setEmail(email);
-        setPassword(password);
+        this.nome = nome;
+        this.email = email;
+        this.password = password;
     }
 
     // Métodos get e set
@@ -36,41 +36,40 @@ public abstract class Utilizador implements Autenticavel, Serializable {
     }
 
     public void setNome(String nome) throws SistemaException {
-        if (nome == null || nome.isBlank()) {
-            throw new SistemaException("O nome nao pode estar vazio");
+        if (nome == null) {
+            throw new SistemaException("O Nome e obrigatorio!\n");
         }
         this.nome = nome;
     }
 
     public void setEmail(String email) throws SistemaException {
         if (email == null || !email.contains("@")) {
-            throw new SistemaException("Email inválido.");
+            throw new SistemaException("Email invalido!\n");
         }
         this.email = email;
     }
 
     public void setPassword(String password) throws SistemaException {
         if (password == null || password.length() < 4) {
-            throw new SistemaException("Palavra passe inválida. Deve ter no minimo 4 caracteres");
+            throw new SistemaException("Palavra passe invalida! Deve ter no minimo 4 caracteres.\n");
         }
         this.password = password;
     }
 
+    // Outros métodos
+    
     //verifica se a password inserida esta correta
     @Override
     public boolean autenticar(String password) {
         return this.password.equals(password);
     }
-
-    // Outros métodos
+    
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
+        if (this == o) 
             return true;
-        }
-        if (!(o instanceof Utilizador outro)) {
+        if (!(o instanceof Utilizador outro))
             return false;
-        }
         return id == outro.id;
     }
 

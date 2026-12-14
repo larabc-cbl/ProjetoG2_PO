@@ -3,15 +3,17 @@ package back_end;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class Missao implements Serializable {
-
+    
+    private static int contadorId = 1;
     private final int idMissao;
     private String designacao;
     private String objetivo;
     private Gestor gestorResponsavel;
     private String estadoMissao;
-    private List<Habitante> equipaParticipantes;
+    private final List<Habitante> equipaParticipante;
 
     // Método construtor
     public Missao(int idMissao, String designacao, String objetivo, Gestor gestorResponsavel) {
@@ -20,7 +22,7 @@ public class Missao implements Serializable {
         this.objetivo = objetivo;
         this.gestorResponsavel = gestorResponsavel;
         //this.estadoMissao = "planeada";
-        this.equipaParticipantes = new ArrayList<>();
+        this.equipaParticipante = new ArrayList<>();
     }
 
     // Métodos get e set
@@ -45,7 +47,7 @@ public class Missao implements Serializable {
     }
 
     public List<Habitante> getEquipaParticipantes() {
-        return equipaParticipantes;
+        return equipaParticipante;
     }
 
     public void setDesignacao(String designacao) {
@@ -65,6 +67,28 @@ public class Missao implements Serializable {
     }
 
     // Outros métodos
+    public static void atualizarContadorId(int proximoNumero) {
+        if (proximoNumero > contadorId) {
+            contadorId = proximoNumero;
+        }
+    }
     
+    public String getInformacao() {
+        return String.format("Missão #%d: %s | Estado: %s | Gestor: %s | Equipa: %d | Objetivo: %s",
+                idMissao, designacao, estadoMissao, gestorResponsavel.getNome(), equipaParticipante.size(), objetivo);
+    }
     
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) 
+            return true;
+        if (!(o instanceof Missao outra)) 
+            return false;
+        return idMissao == outra.idMissao;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(idMissao);
+    }
 }

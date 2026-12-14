@@ -3,25 +3,27 @@ package back_end;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class Colonia implements Serializable {
-
+    
+    private static int contadorId = 1;
     private final int idColonia;
     private String nomeColonia;
     private String planeta;
     private int missoesConcluidas;
-    private List<Habitante> arrayHabitantes;
-    private List<Gestor> arrayGestores;
-    private List<Missao> arrayMissoes;
+    private final List<Habitante> listaHabitantes;
+    private final List<Gestor> listaGestores;
+    private final List<Missao> listaMissoes;
 
     public Colonia(int idColonia, String nomeColonia, String planeta) {
         this.idColonia = idColonia;
         this.nomeColonia = nomeColonia;
         this.planeta = planeta;
         this.missoesConcluidas = 0;
-        this.arrayHabitantes = new ArrayList<>();
-        this.arrayGestores = new ArrayList<>();
-        this.arrayMissoes = new ArrayList<>();
+        this.listaHabitantes = new ArrayList<>();
+        this.listaGestores = new ArrayList<>();
+        this.listaMissoes = new ArrayList<>();
     }
 
     // Métodos get e set
@@ -41,23 +43,27 @@ public class Colonia implements Serializable {
         return missoesConcluidas;
     }
 
-    public List<Habitante> getHabitantes() {
-        return arrayHabitantes;
+    public List<Habitante> getListaHabitantes() {
+        return listaHabitantes;
     }
 
-    public List<Gestor> getGestores() {
-        return arrayGestores;
+    public List<Gestor> getListaGestores() {
+        return listaGestores;
     }
 
-    public List<Missao> getMissoes() {
-        return arrayMissoes;
+    public List<Missao> getListaMissoes() {
+        return listaMissoes;
     }
 
-    public void setNomeColonia(String nomeColonia) {
+    public void setNomeColonia(String nomeColonia) throws SistemaException {
+        if(nomeColonia == null)
+            throw new SistemaException("O Nome da Colonia e obrigatorio!\n");
         this.nomeColonia = nomeColonia;
     }
 
-    public void setPlaneta(String planeta) {
+    public void setPlaneta(String planeta) throws SistemaException {
+        if(planeta == null)
+            throw new SistemaException("O Planeta e obrigatorio!\n");
         this.planeta = planeta;
     }
 
@@ -66,6 +72,29 @@ public class Colonia implements Serializable {
     }
 
     // Outros métodos
+    public static void atualizarContadorId(int proximoNumero) {
+        if (proximoNumero > contadorId) {
+            contadorId = proximoNumero;
+        }
+    }
     
-    
+    public String getInformacao() {
+        return String.format("Colónia #%d: %s | Planeta: %s | Habitantes: %d | Gestores: %d | Missões concluídas: %d",
+                idColonia, nomeColonia, planeta, listaHabitantes.size(), listaGestores.size(), getMissoesConcluidas());
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) 
+            return true;
+        if (!(o instanceof Colonia outra)) 
+            return false;
+        return idColonia == outra.idColonia
+                || (nomeColonia.equalsIgnoreCase(outra.nomeColonia) && planeta.equalsIgnoreCase(outra.planeta));
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(idColonia, nomeColonia.toLowerCase(), planeta.toLowerCase());
+    }
 }
