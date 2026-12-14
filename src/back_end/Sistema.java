@@ -88,15 +88,7 @@ public class Sistema implements Serializable {
             colonia.getHabitantes().add(novoHabitante);
         }
     }
-
-    private void verificarEmailDuplicado(String email) throws DuplicadoException {
-        for (Utilizador u : utilizadores.values()) {
-            if (u.getEmail().equalsIgnoreCase(email)) {
-                throw new DuplicadoException("Já existe um utilizador registado com esse email.");
-            }
-        }
-    }
-
+    
     public void registarColonia(String nome, String planeta) throws DuplicadoException {
         for (Colonia c : colonias.values()) {
             if (c.getNomeColonia().equalsIgnoreCase(nome) && c.getPlaneta().equalsIgnoreCase(planeta)) {
@@ -105,6 +97,42 @@ public class Sistema implements Serializable {
         }
         int id = gerarIdColonia();
         colonias.put(id, new Colonia(id, nome, planeta));
+    } 
+    
+    public Cientista registarCientista(String nome, String email, String password, String areaCientifica, Colonia colonia) throws SistemaException{
+        verificarEmailDuplicado(email);
+        Cientista c = new Cientista(gerarIdUtilizador(), nome, email, password, areaCientifica);
+        guardarHabitante(c, colonia);
+        return c;
+    }
+    
+    public Engenheiro registarEngenheiro(String nome, String email, String password, String especialidadeTecnica, Colonia colonia) throws SistemaException{
+        verificarColonia(colonia);
+        verificarEmailDuplicado(email);
+        Engenheiro e = new Engenheiro(gerarIdUtilizador(), nome, email, password, especialidadeTecnica);
+        guardarHabitante(e, colonia);
+        return e;
+    }
+
+    public Explorador registarExplorador(String nome, String email, String password, Colonia colonia) throws SistemaException{
+        verificarColonia(colonia);
+        verificarEmailDuplicado(email);
+        Explorador e = new Explorador(gerarIdUtilizador(), nome, email, password);
+        guardarHabitante(e, colonia);
+        return e;
+    }
+    
+    private void verificarColonia(Colonia colonia) throws SistemaException{
+        if(colonia == null)
+            throw new SistemaException("Tem de escolher uma colonia para o habitante");  
+    }
+    
+    private void verificarEmailDuplicado(String email) throws DuplicadoException {
+        for (Utilizador u : utilizadores.values()) {
+            if (u.getEmail().equalsIgnoreCase(email)) {
+                throw new DuplicadoException("Já existe um utilizador registado com esse email.");
+            }
+        }
     }
 
     public void registarMissao(String designacao, String objetivo, Gestor gestorResp) throws DuplicadoException {
@@ -130,6 +158,13 @@ public class Sistema implements Serializable {
         //Associa também a descoberta ao histórico do habitante
         //if(responsavel != null)
         // responsavel.getDescobertasRegistadas().add(novaDescoberta);
+    }
+    
+
+    
+    public void guardarHabitante(Habitante h, Colonia colonia){
+        utilizadores.put(h.getId(), h);
+        colonia.adicionarHabitante(h);
     }
 
     //getters das listas

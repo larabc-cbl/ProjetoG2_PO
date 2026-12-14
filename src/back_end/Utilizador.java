@@ -6,7 +6,7 @@ import java.util.Objects;
 //O implements Serializable funciona como um "selo" que autoriza o Java a converter os teus objetos 
 //(como o Sistema, as colónias, os habitantes e as missões) numa sequência de bytes para 
 //serem gravados num ficheiro no disco rígido e recuperados mais tarde.
-public abstract class Utilizador implements Serializable {
+public abstract class Utilizador implements Autenticavel, Serializable {
 
     private final int id; //é final pq o valor só pode ser atribuido 
     private String nome;
@@ -30,16 +30,13 @@ public abstract class Utilizador implements Serializable {
         return nome;
     }
 
+    @Override
     public String getEmail() {
         return email;
     }
 
-    public String getPassword() {
-        return password;
-    }
-
     public void setNome(String nome) throws SistemaException {
-        if (nome == null) {
+        if (nome == null || nome.isBlank()) {
             throw new SistemaException("O nome nao pode estar vazio");
         }
         this.nome = nome;
@@ -60,8 +57,9 @@ public abstract class Utilizador implements Serializable {
     }
 
     //verifica se a password inserida esta correta
-    public boolean passwordCorreta(String tentativa) {
-        return password.equals(tentativa);
+    @Override
+    public boolean autenticar(String password) {
+        return this.password.equals(password);
     }
 
     // Outros métodos
@@ -73,12 +71,12 @@ public abstract class Utilizador implements Serializable {
         if (!(o instanceof Utilizador outro)) {
             return false;
         }
-        return id == outro.id || Objects.equals(email, outro.email);
+        return id == outro.id;
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, email);
+        return Objects.hashCode(id);
     }
 
     @Override
