@@ -16,9 +16,9 @@ public abstract class Utilizador implements Autenticavel, Serializable {
     // Método construtor
     public Utilizador(int id, String nome, String email, String password) throws SistemaException {
         this.id = id;
-        this.nome = nome;
-        this.email = email;
-        this.password = password;
+        setNome(nome);
+        setEmail(email);
+        setPassword(password);
     }
 
     // Métodos get e set

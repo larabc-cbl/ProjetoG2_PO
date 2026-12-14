@@ -51,19 +51,19 @@ public class Descoberta implements Serializable {
 
     public void setTipo(String tipo) throws SistemaException {
         if(tipo == null)
-            throw new SistemaException("O Tipo de descoberta e obrigatoria!\n");
+            throw new SistemaException("O Tipo de descoberta é obrigatória!\n");
         this.tipo = tipo;
     }
 
     public void setDescricao(String descricao) throws SistemaException {
         if(descricao == null)
-            throw new SistemaException("A Descricao e obrigatoria!\n");
+            throw new SistemaException("A Descricao é obrigatória!\n");
         this.descricao = descricao;
     }
 
     public void setData(LocalDate data) throws SistemaException {
         if(data == null)
-            throw new SistemaException("A Data e obrigatoria!\n");
+            throw new SistemaException("A Data é obrigatória!\n");
         this.data = data;
     }
 

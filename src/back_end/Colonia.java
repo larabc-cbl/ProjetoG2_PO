@@ -57,13 +57,13 @@ public class Colonia implements Serializable {
 
     public void setNomeColonia(String nomeColonia) throws SistemaException {
         if(nomeColonia == null)
-            throw new SistemaException("O Nome da Colonia e obrigatorio!\n");
+            throw new SistemaException("O Nome da Colonia é obrigatório!\n");
         this.nomeColonia = nomeColonia;
     }
 
     public void setPlaneta(String planeta) throws SistemaException {
         if(planeta == null)
-            throw new SistemaException("O Planeta e obrigatorio!\n");
+            throw new SistemaException("O Planeta é obrigatório!\n");
         this.planeta = planeta;
     }
 
@@ -77,6 +77,11 @@ public class Colonia implements Serializable {
             contadorId = proximoNumero;
         }
     }
+    
+    public void adicionarHabitante(Habitante h) { 
+    
+    }
+    
     
     public String getInformacao() {
         return String.format("Colónia #%d: %s | Planeta: %s | Habitantes: %d | Gestores: %d | Missões concluídas: %d",

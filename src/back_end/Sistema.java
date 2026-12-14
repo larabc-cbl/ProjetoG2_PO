@@ -72,8 +72,8 @@ public class Sistema implements Serializable {
         Gestor novoGestor = new Gestor(id, nome, email, password);
         utilizadores.put(id, novoGestor);
 
-        if (colonia != null && !colonia.getGestores().contains(novoGestor)) {
-            colonia.getGestores().add(novoGestor);
+        if (colonia != null && !colonia.getListaGestores().contains(novoGestor)) {
+            colonia.getListaGestores().add(novoGestor);
         }
     }
 
@@ -84,8 +84,8 @@ public class Sistema implements Serializable {
         verificarEmailDuplicado(novoHabitante.getEmail());
         utilizadores.put(novoHabitante.getId(), novoHabitante);
 
-        if (colonia != null && !colonia.getHabitantes().contains(novoHabitante)) {
-            colonia.getHabitantes().add(novoHabitante);
+        if (colonia != null && !colonia.getListaHabitantes().contains(novoHabitante)) {
+            colonia.getListaHabitantes().add(novoHabitante);
         }
     }
     
