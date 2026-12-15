@@ -61,7 +61,7 @@ public abstract class Habitante extends Utilizador {
 
     @Override
     public String toString() {
-        return String.format("Profissão: %s | Missões: %d | Descobertas: %d",
+        return super.toString() + String.format("Profissão: %s | Missões: %d | Descobertas: %d",
                 getProfissao(), missoesRealizadas, descobertasRegistadas);
     }
 

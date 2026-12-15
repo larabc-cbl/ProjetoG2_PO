@@ -166,6 +166,34 @@ public class Sistema implements Serializable {
         utilizadores.put(h.getId(), h);
         colonia.adicionarHabitante(h);
     }
+    
+    
+    
+    
+    
+    public Habitante procurarHabitante(int id) throws NaoEncontradoException{
+        Utilizador u = utilizadores.get(id);
+        if(u instanceof Habitante h)
+            return h;
+        
+        throw new NaoEncontradoException("Não existe nenhum habitante com o id " + id);
+    }
+    
+    public Gestor procurarGestor(int id) throws NaoEncontradoException{
+        Utilizador u = utilizadores.get(id);
+        if(u instanceof Gestor g)
+            return g;
+        
+        throw new NaoEncontradoException("Não existe nenhum gestor com o id " + id);
+    }
+    
+    public Colonia procurarColonia(int id) throws NaoEncontradoException{
+        Colonia c = colonias.get(id);
+        if(c == null)
+            throw new NaoEncontradoException("Não existe colonia habitante com o id " + id);
+        
+        return c;
+    }
 
     //getters das listas
     public List<Utilizador> getUtilizadores() {

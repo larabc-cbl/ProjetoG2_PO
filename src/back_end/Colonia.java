@@ -79,9 +79,9 @@ public class Colonia implements Serializable {
     }
     
     public void adicionarHabitante(Habitante h) { 
-    
+        if(h != null && !listaHabitantes.contains(h))
+            listaHabitantes.add(h);
     }
-    
     
     public String getInformacao() {
         return String.format("Colónia #%d: %s | Planeta: %s | Habitantes: %d | Gestores: %d | Missões concluídas: %d",
