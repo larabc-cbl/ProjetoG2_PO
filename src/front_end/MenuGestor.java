@@ -1,7 +1,9 @@
 package front_end;
 
 import back_end.Gestor;
+import back_end.Missao;
 import back_end.Sistema;
+import back_end.SistemaException;
 
 public class MenuGestor {
 
@@ -78,9 +80,19 @@ public class MenuGestor {
     }
 
     private void criarMissao() {
+        String designacao = consola.lerString("Designação da missão: ");
+        String objetivo = consola.lerString("Objetivo: ");
+
+        try {
+            Missao m = sistema.registarMissao(designacao, objetivo, gestor);
+            consola.escrever("Missão criada: " + m.getInformacao());
+        } catch (SistemaException e) {
+            consola.escreverErro("Erro: " + e.getMessage());
+        }
     }
 
     private void adicionarParticipante() {
+
     }
 
     private void removerParticipante() {
@@ -96,6 +108,28 @@ public class MenuGestor {
     }
 
     private void acompanharMissoes() {
+        List<Missao> missoes = sistema.getMissoesGestor(gestor);
+        if (missoes.isEmpty()) {
+            consola.escrever("Ainda não há missões supervisionadas.");
+            return;
+        }
+        consola.escrever("\nMissões supervisionadas: " + gestor.getNumMissoesSupervisionadas());
+        for (Missao m : missoes) {
+            consola.escrever(" " + m.getInformacao()
+                    + " Descobertas: " + sistema.getDescobertasDaMissao(m));
+        }
+
+        int id = consola.lerInteiro("Id da missão para ver detalhes (0 para voltar): ");
+        if (id == 0) {
+            return;
+        }
+
+        try {
+            Missao m = sistema.procurarMissaoGestor(id, gestor);
+
+            consola.escrever("\nEquipa: ");
+            for ( )
+        }
     }
 
 }

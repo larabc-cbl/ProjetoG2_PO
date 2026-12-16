@@ -1,5 +1,10 @@
 package back_end;
 
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
 import java.io.Serializable;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -22,9 +27,9 @@ public class Sistema implements Serializable {
     private int proximoIdDescoberta = 1;
 
     public Sistema() throws SistemaException {
-        int idAdmin = gerarIdUtilizador();
-        Administrador admin = new Administrador(idAdmin, "Admin Principal", "admin@principal.pt", "admin123");
-        this.utilizadores.put(idAdmin, admin);
+        Administrador admin = new Administrador(proximoIdUtilizador, "Admin Principal", "admin@principal.pt", "admin123");
+        utilizadores.put(admin.getId(), admin);
+        proximoIdUtilizador++;
     }
 
     //metodos
@@ -59,25 +64,115 @@ public class Sistema implements Serializable {
         throw new SistemaException("Email ou password incorretos.");
     }
 
-    //metodos de registo 
+    //metodos para procurar por id
+    public Habitante procurarHabitante(int id) throws NaoEncontradoException {
+        Utilizador u = utilizadores.get(id);
+        if (u instanceof Habitante h) {
+            return h;
+        }
+
+        throw new NaoEncontradoException("Não existe nenhum habitante com o id " + id);
+    }
+
+    public Gestor procurarGestor(int id) throws NaoEncontradoException {
+        Utilizador u = utilizadores.get(id);
+        if (u instanceof Gestor g) {
+            return g;
+        }
+
+        throw new NaoEncontradoException("Não existe nenhum gestor com o id " + id);
+    }
+
+    public Colonia procurarColonia(int id) throws NaoEncontradoException {
+        Colonia c = colonias.get(id);
+        if (c == null) {
+            throw new NaoEncontradoException("Não existe colonia com o id " + id);
+        }
+
+        return c;
+    }
+
+    public Missao procurarMissao(int id) throws NaoEncontradoException {
+        Missao m = missoes.get(id);
+        if (m == null) {
+            throw new NaoEncontradoException("Não existe missao habitante com o id " + id);
+        }
+
+        return m;
+    }
+
+    public Missao procurarMissaoGestor(int id, Gestor gestor) throws NaoEncontradoException {
+        Missao m = procurarMissao(id);
+        if (!gestor.equals(m.getGestorResponsavel())) {
+            throw new NaoEncontradoException("A missão com o id " + id + " não é supervisionada por este gestor.");
+        }
+
+        return m;
+    }
+
+    //metodos de registo utlizadores
     public void registarAdministrador(String nome, String email, String password) throws SistemaException {
         verificarEmailDuplicado(email);
-        int id = gerarIdUtilizador();
-        utilizadores.put(id, new Administrador(id, nome, email, password));
+
+        Administrador admin = new Administrador(proximoIdUtilizador, nome, email, password);
+        utilizadores.put(admin.getId(), admin);
+        proximoIdUtilizador++;
     }
 
     public void registarGestor(String nome, String email, String password, Colonia colonia) throws SistemaException {
         verificarEmailDuplicado(email);
-        int id = gerarIdUtilizador();
-        Gestor novoGestor = new Gestor(id, nome, email, password);
-        utilizadores.put(id, novoGestor);
-
-        if (colonia != null && !colonia.getListaGestores().contains(novoGestor)) {
-            colonia.getListaGestores().add(novoGestor);
-        }
+        verificarColonia(colonia);
+        Gestor gestor = new Gestor(proximoIdUtilizador, nome, email, password);
+        utilizadores.put(gestor.getId(), gestor);
+        proximoIdUtilizador++;
+        colonia.getListaGestores().add(gestor);
     }
 
-    public void registarHabitante(Habitante novoHabitante, Colonia colonia) throws SistemaException {
+    public Cientista registarCientista(String nome, String email, String password, String areaCientifica, Colonia colonia) throws SistemaException {
+        verificarEmailDuplicado(email);
+        verificarColonia(colonia);
+        Cientista cientista = new Cientista(proximoIdUtilizador, nome, email, password, areaCientifica);
+        utilizadores.put(cientista.getId(), cientista);
+        proximoIdUtilizador++;
+        colonia.adicionarHabitante(cientista);
+        return cientista;
+    }
+
+    public Engenheiro registarEngenheiro(String nome, String email, String password, String especialidadeTecnica, Colonia colonia) throws SistemaException {
+        verificarEmailDuplicado(email);
+        verificarColonia(colonia);
+        Engenheiro engenheiro = new Engenheiro(proximoIdUtilizador, nome, email, password, especialidadeTecnica);
+        utilizadores.put(engenheiro.getId(), engenheiro);
+        proximoIdUtilizador++;
+        colonia.adicionarHabitante(engenheiro);
+        return engenheiro;
+    }
+
+    public Explorador registarExplorador(String nome, String email, String password, Colonia colonia) throws SistemaException {
+        verificarColonia(colonia);
+        verificarEmailDuplicado(email);
+        Explorador explorador = new Explorador(proximoIdUtilizador, nome, email, password);
+        utilizadores.put(explorador.getId(), explorador);
+        proximoIdUtilizador++;
+        colonia.adicionarHabitante(explorador);
+        return explorador;
+    }
+
+    public void atualizarHabitante(Habitante h, String nome, String email) throws SistemaException {
+        verificarEmailDuplicado(email);
+        h.setEmail(email);
+        h.setNome(nome);
+    }
+
+    public void removerHabitante(Habitante h) throws SistemaException {
+
+    }
+
+    public void removerGestor(Gestor g) throws SistemaException {
+
+    }
+
+    /* public void registarHabitante(Habitante novoHabitante, Colonia colonia) throws SistemaException {
         if (novoHabitante == null) {
             throw new SistemaException("Habitante inválido.");
         }
@@ -88,111 +183,100 @@ public class Sistema implements Serializable {
             colonia.getListaHabitantes().add(novoHabitante);
         }
     }
-    
-    public void registarColonia(String nome, String planeta) throws DuplicadoException {
+     */
+    public void registarColonia(String nome, String planeta) throws SistemaException {
         for (Colonia c : colonias.values()) {
             if (c.getNomeColonia().equalsIgnoreCase(nome) && c.getPlaneta().equalsIgnoreCase(planeta)) {
                 throw new DuplicadoException("Já existe uma colonia com este nome neste planeta");
             }
         }
-        int id = gerarIdColonia();
-        colonias.put(id, new Colonia(id, nome, planeta));
-    } 
-    
-    public Cientista registarCientista(String nome, String email, String password, String areaCientifica, Colonia colonia) throws SistemaException{
-        verificarEmailDuplicado(email);
-        Cientista c = new Cientista(gerarIdUtilizador(), nome, email, password, areaCientifica);
-        guardarHabitante(c, colonia);
-        return c;
-    }
-    
-    public Engenheiro registarEngenheiro(String nome, String email, String password, String especialidadeTecnica, Colonia colonia) throws SistemaException{
-        verificarColonia(colonia);
-        verificarEmailDuplicado(email);
-        Engenheiro e = new Engenheiro(gerarIdUtilizador(), nome, email, password, especialidadeTecnica);
-        guardarHabitante(e, colonia);
-        return e;
+
+        Colonia colonia = new Colonia(proximoIdColonia, nome, planeta);
+        colonias.put(colonia.getIdColonia(), colonia);
+        proximoIdColonia++;
     }
 
-    public Explorador registarExplorador(String nome, String email, String password, Colonia colonia) throws SistemaException{
-        verificarColonia(colonia);
-        verificarEmailDuplicado(email);
-        Explorador e = new Explorador(gerarIdUtilizador(), nome, email, password);
-        guardarHabitante(e, colonia);
-        return e;
+    public void editarColonia(Colonia c, String nome, String planeta) throws SistemaException {
+
     }
-    
-    private void verificarColonia(Colonia colonia) throws SistemaException{
-        if(colonia == null)
-            throw new SistemaException("Tem de escolher uma colonia para o habitante");  
+
+    public void removerColonia(Colonia c) throws SistemaException {
+
     }
-    
+
+    public Colonia getColoniaGestor(Gestor g) throws SistemaException {
+        for (Colonia c : colonias.values()) {
+            if (c.getListaGestores().contains(g)) {
+                return c;
+            }
+        }
+        throw new SistemaException("O gestor não está associado a nenhuma colónia");
+    }
+
+    public Missao registarMissao(String designacao, String objetivo, Gestor gestor) throws SistemaException {
+        Colonia colonia = getColoniaGestor(gestor);
+        for (Missao m : colonia.getListaMissoes()) {
+            if (m.getDesignacao().equalsIgnoreCase(designacao)) {
+                throw new DuplicadoException("Já existe uma missão com essa designação nesta colónia.");
+            }
+        }
+
+        Missao missao = new Missao(proximoIdMissao, designacao, objetivo, gestor);
+        missoes.put(missao.getIdMissao(), missao);
+        proximoIdMissao++;
+        colonia.getListaMissoes().add(missao);
+        gestor.adicionarMissaoSupervisionada(missao);
+        return missao;
+
+    }
+
+    public void adicionarParticipante(Missao m, Habitante h) throws SistemaException {
+
+    }
+
+    public void removerParticipante(Missao m, Habitante h) throws SistemaException {
+
+    }
+
+    public void iniciarMissao(Missao m) throws SistemaException {
+
+    }
+
+    public void concluirMissao(Missao m) throws SistemaException {
+
+    }
+
+    public void registarDescoberta(Missao missao, Habitante responsavel, String tipo, String descricao, LocalDate data) throws SistemaException {
+        if (data == null) {
+            throw new SistemaException("A data da descoberta é obrigatória.");
+        }
+        if (missao.getEstadoMissao() == Estado.PLANEADA) {
+            throw new OperacaoNaoPermitidaException("A missão ainda não foi iniciada.");
+        }
+        if (!missao.getEquipaParticipantes().contains(responsavel)) {
+            throw new OperacaoNaoPermitidaException("O habitante não faz parte da equipa da missão.");
+        }
+
+        Descoberta descoberta = new Descoberta(proximoIdDescoberta, missao, responsavel, tipo, descricao, data);
+        descobertas.put(descoberta.getIdDescoberta(), descoberta);
+        proximoIdDescoberta++;
+        responsavel.registarDescoberta(descoberta);
+        responsavel.setDescobertasRegistadas(responsavel.getDescobertasRegistadas() + 1);
+    }
+
+    //metodos auxuliares
+    private void verificarColonia(Colonia colonia) throws SistemaException {
+        if (colonia == null || !colonias.containsKey(colonia.getIdColonia())) {
+            throw new SistemaException("Tem de escolher uma colonia para o habitante");
+        }
+    }
+
     private void verificarEmailDuplicado(String email) throws DuplicadoException {
         for (Utilizador u : utilizadores.values()) {
             if (u.getEmail().equalsIgnoreCase(email)) {
                 throw new DuplicadoException("Já existe um utilizador registado com esse email.");
             }
         }
-    }
-
-    public void registarMissao(String designacao, String objetivo, Gestor gestorResp) throws DuplicadoException {
-        for (Missao m : missoes.values()) {
-            if (m.getDesignacao().equalsIgnoreCase(designacao)) {
-                throw new DuplicadoException("Já existe uma colonia com essa designação");
-            }
-        }
-        int id = gerarIdMissao();
-        Missao novaMissao = new Missao(id, designacao, objetivo, gestorResp);
-        missoes.put(id, novaMissao);
-
-        //Associa também a missão à lista do gestor responsável
-        //if (gestorResp!= null) 
-        //  gestorResp.adicionarMissao(novaMissao);
-    }
-
-    public void registarDescoberta(Missao missao, Habitante responsavel, String tipo, String descricao, LocalDate data) throws DuplicadoException {
-        int id = gerarIdDescoberta();
-        Descoberta novaDescoberta = new Descoberta(id, missao, responsavel, tipo, descricao, data);
-        descobertas.put(id, novaDescoberta);
-
-        //Associa também a descoberta ao histórico do habitante
-        //if(responsavel != null)
-        // responsavel.getDescobertasRegistadas().add(novaDescoberta);
-    }
-    
-
-    
-    public void guardarHabitante(Habitante h, Colonia colonia){
-        utilizadores.put(h.getId(), h);
-        colonia.adicionarHabitante(h);
-    }
-    
-    
-    
-    
-    
-    public Habitante procurarHabitante(int id) throws NaoEncontradoException{
-        Utilizador u = utilizadores.get(id);
-        if(u instanceof Habitante h)
-            return h;
-        
-        throw new NaoEncontradoException("Não existe nenhum habitante com o id " + id);
-    }
-    
-    public Gestor procurarGestor(int id) throws NaoEncontradoException{
-        Utilizador u = utilizadores.get(id);
-        if(u instanceof Gestor g)
-            return g;
-        
-        throw new NaoEncontradoException("Não existe nenhum gestor com o id " + id);
-    }
-    
-    public Colonia procurarColonia(int id) throws NaoEncontradoException{
-        Colonia c = colonias.get(id);
-        if(c == null)
-            throw new NaoEncontradoException("Não existe colonia habitante com o id " + id);
-        
-        return c;
     }
 
     //getters das listas
@@ -210,5 +294,19 @@ public class Sistema implements Serializable {
 
     public List<Descoberta> getDescobertas() {
         return new ArrayList<>(descobertas.values());
+    }
+
+    
+    //metodos para os ficheiros
+    public void guardar(String FICHEIRO_DADOS) throws IOException {
+        try (ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream(FICHEIRO_DADOS))) {
+            out.writeObject(this);
+        }
+    }
+
+    public static Sistema carregar(String FICHEIRO_DADOS) throws IOException, ClassNotFoundException {
+        try (ObjectInputStream in = new ObjectInputStream(new FileInputStream(FICHEIRO_DADOS))) {
+            return (Sistema) in.readObject();
+        }
     }
 }

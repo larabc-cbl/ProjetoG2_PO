@@ -6,10 +6,11 @@ import back_end.Administrador;
 import back_end.Autenticavel;
 import back_end.Sistema;
 import back_end.SistemaException;
+import java.io.IOException;
 
 public class Aplicacao {
 
-    //private static final String FICHEIRO_DADOS = "sistema_colonias.dat"; tudo relacionado com ficheiros esta em con«mentario pq falta criar metodos em sistema
+    private static final String FICHEIRO_DADOS = "sistema_colonias.dat";
     private Sistema sistema;
     private final Consola consola;
 
@@ -23,7 +24,7 @@ public class Aplicacao {
     }
 
     private Sistema carregarSistemaInicial() {
-        /*try { 
+        try {
             return Sistema.carregar(FICHEIRO_DADOS);
         } catch (IOException | ClassNotFoundException e) {
             consola.escrever("Sem dados anteriores guardados. A iniciar novo sistema.");
@@ -33,7 +34,7 @@ public class Aplicacao {
                 consola.escreverErro("Erro crítico ao inicializar o sistema: " + ex.getMessage());
                 throw new IllegalStateException(ex);
             }
-        }*/ return null;//apagar isto depois
+        }
     }
 
     public void iniciar() {
@@ -79,12 +80,11 @@ public class Aplicacao {
     }
 
     private void guardarESair() {
-        /*    try{
+        try {
             sistema.guardar(FICHEIRO_DADOS);
             consola.escrever("Estado do sistema guardado em '' " + FICHEIRO_DADOS);
-        }catch(IOException e){
+        } catch (IOException e) {
             consola.escrever("Erro ao guardar dados: " + e.getMessage());
-        }*/
+        }
     }
-
 }

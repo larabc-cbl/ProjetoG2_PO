@@ -4,6 +4,7 @@ import back_end.Administrador;
 import back_end.Colonia;
 import back_end.Gestor;
 import back_end.Habitante;
+import back_end.Missao;
 import back_end.NaoEncontradoException;
 import back_end.Sistema;
 import back_end.SistemaException;
@@ -198,7 +199,7 @@ public class MenuAdministrador {
             return;
         }
         consola.escrever("\nGestores: ");
-        for (Gestor h : gestores) {
+        for (Gestor g : gestores) {
             consola.escrever(" " + g);
         }
     }
