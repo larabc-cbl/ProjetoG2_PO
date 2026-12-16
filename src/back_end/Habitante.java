@@ -5,7 +5,6 @@ import java.util.List;
 
 public abstract class Habitante extends Utilizador {
 
-    private String profissao;
     private int missoesRealizadas;
     private int descobertasRegistadas;
     private List<Missao> arrayMissoes;

@@ -12,7 +12,7 @@ public class Missao implements Serializable {
     private String designacao;
     private String objetivo;
     private Gestor gestorResponsavel;
-    private String estadoMissao;
+    private Estado estadoMissao; 
     private final List<Habitante> equipaParticipante;
 
     // Método construtor
@@ -21,7 +21,7 @@ public class Missao implements Serializable {
         this.designacao = designacao;
         this.objetivo = objetivo;
         this.gestorResponsavel = gestorResponsavel;
-        //this.estadoMissao = "planeada";
+        this.estadoMissao = Estado.PLANEADA;
         this.equipaParticipante = new ArrayList<>();
     }
 
@@ -42,7 +42,7 @@ public class Missao implements Serializable {
         return gestorResponsavel;
     }
 
-    public String getEstadoMissao() {
+    public Estado getEstadoMissao() {
         return estadoMissao;
     }
 
@@ -62,7 +62,7 @@ public class Missao implements Serializable {
         this.gestorResponsavel = gestorResponsavel;
     }
 
-    public void setEstadoMissao(String estadoMissao) {
+    public void setEstadoMissao(Estado estadoMissao) {
         this.estadoMissao = estadoMissao;
     }
 
@@ -74,7 +74,7 @@ public class Missao implements Serializable {
     }
     
     public String getInformacao() {
-        return String.format("Missão #%d: %s | Estado: %s | Gestor: %s | Equipa: %d | Objetivo: %s",
+        return String.format("Missão %d: %s | Estado: %s | Gestor: %s | Equipa: %d | Objetivo: %s",
                 idMissao, designacao, estadoMissao, gestorResponsavel.getNome(), equipaParticipante.size(), objetivo);
     }
     

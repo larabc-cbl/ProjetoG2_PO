@@ -33,23 +33,6 @@ public class Sistema implements Serializable {
     }
 
     //metodos
-    //gerar ids
-    private int gerarIdUtilizador() {
-        return proximoIdUtilizador++;
-    }
-
-    private int gerarIdColonia() {
-        return proximoIdColonia++;
-    }
-
-    private int gerarIdMissao() {
-        return proximoIdMissao++;
-    }
-
-    private int gerarIdDescoberta() {
-        return proximoIdDescoberta++;
-    }
-
     public Autenticavel autenticar(String email, String password) throws SistemaException {
         if (email != null && password != null) {
             for (Utilizador u : utilizadores.values()) {
@@ -164,12 +147,32 @@ public class Sistema implements Serializable {
         h.setNome(nome);
     }
 
+    //nao se remove um habitante com descobertas ou com missões
     public void removerHabitante(Habitante h) throws SistemaException {
+        if (!h.getDescobertas().isEmpty()) {
+            throw new OperacaoNaoPermitidaException("O habitante tem descobertas registadas, logo não pode ser removido.");
+        }
 
+        if (!h.getMissoes().isEmpty()) {
+            throw new OperacaoNaoPermitidaException("O habitante participa em missoes, logo não pode ser removido.");
+        }
+
+        for (Colonia c : colonias.values()) {
+            c.getListaHabitantes().remove(h);
+        }
+        utilizadores.remove(h.getId());
     }
 
+    //nao se remove um gestor que supervisiona missoes
     public void removerGestor(Gestor g) throws SistemaException {
+        if (g.getNumMissoesSupervisionadas() > 0) {
+            throw new OperacaoNaoPermitidaException("O gestor supervisiona missões, logo não pode ser removido.");
+        }
 
+        for (Colonia c : colonias.values()) {
+            c.getListaGestores().remove(g);
+        }
+        utilizadores.remove(g.getId());
     }
 
     /* public void registarHabitante(Habitante novoHabitante, Colonia colonia) throws SistemaException {
@@ -197,13 +200,33 @@ public class Sistema implements Serializable {
     }
 
     public void editarColonia(Colonia c, String nome, String planeta) throws SistemaException {
-
+        for (Colonia outra : colonias.values()) {
+            if (outra != c && outra.getNomeColonia().equalsIgnoreCase(nome) && outra.getPlaneta().equalsIgnoreCase(planeta)) {
+                throw new DuplicadoException("Já existe uma colónia com este nome neste planeta.");
+            }
+        }
+        c.setNomeColonia(nome);
+        c.setPlaneta(planeta);
     }
 
+    //só se remove colonia vazia
     public void removerColonia(Colonia c) throws SistemaException {
+        if (!c.getListaHabitantes().isEmpty()) {
+            throw new OperacaoNaoPermitidaException("A colónia tem habitantes, logo não pode ser removida.");
+        }
 
+        if (!c.getListaGestores().isEmpty()) {
+            throw new OperacaoNaoPermitidaException("A colónia tem gestores, logo não pode ser removida.");
+        }
+
+        if (!c.getListaMissoes().isEmpty()) {
+            throw new OperacaoNaoPermitidaException("A colónia tem missões, logo não pode ser removida.");
+        }
+
+        colonias.remove(c.getIdColonia());
     }
 
+    //colonia de um gestor é aquela onde ele consta na lista de gestores
     public Colonia getColoniaGestor(Gestor g) throws SistemaException {
         for (Colonia c : colonias.values()) {
             if (c.getListaGestores().contains(g)) {
@@ -231,19 +254,61 @@ public class Sistema implements Serializable {
     }
 
     public void adicionarParticipante(Missao m, Habitante h) throws SistemaException {
+        if (m.getEstadoMissao() == Estado.CONCLUIDA) {
+            throw new OperacaoNaoPermitidaException("A missão já está concluida, logo não podem ser adicionados participantes.");
+        }
 
+        Colonia colonia = getColoniaGestor(m.getGestorResponsavel());
+        if (!colonia.getListaHabitantes().contains(h)) {
+            throw new OperacaoNaoPermitidaException("O habitante não pertence à colónia da missão, logo não pode ser adicionado");
+        }
+
+        if (m.getEquipaParticipantes().contains(h)) {
+            throw new OperacaoNaoPermitidaException("O habitante já faz parte da equipa");
+        }
+
+        m.getEquipaParticipantes().add(h);
+        h.registarMissaoRealizada(m);
     }
 
     public void removerParticipante(Missao m, Habitante h) throws SistemaException {
+        if (m.getEstadoMissao() == Estado.CONCLUIDA) {
+            throw new OperacaoNaoPermitidaException("A missão já está concluída, logo não podem ser removidos participantes.");
+        }
+        if (!m.getEquipaParticipantes().contains(h)) {
+            throw new OperacaoNaoPermitidaException("O habitante não faz parte da equipa.");
+        }
+        for (Descoberta d : descobertas.values()) {
+            if (d.getMissaoAssociada().equals(m) && d.getHabResponsavel().equals(h)) {
+                throw new OperacaoNaoPermitidaException("O habitante já registou descobertas nesta missão.");
+            }
+        }
 
+        m.getEquipaParticipantes().remove(h);
+        h.getMissoes().remove(m);
     }
 
     public void iniciarMissao(Missao m) throws SistemaException {
-
+        if (m.getEstadoMissao() != Estado.PLANEADA) {
+            throw new OperacaoNaoPermitidaException("Só é possível iniciar missões planeadas.");
+        }
+        if (m.getEquipaParticipantes().isEmpty()) {
+            throw new OperacaoNaoPermitidaException("A missão precisa de pelo menos um participante.");
+        }
+        m.setEstadoMissao(Estado.EM_CURSO);
     }
 
     public void concluirMissao(Missao m) throws SistemaException {
+        if (m.getEstadoMissao() != Estado.EM_CURSO) {
+            throw new OperacaoNaoPermitidaException("Só é possível concluir missões em curso.");
+        }
+        Colonia colonia = getColoniaGestor(m.getGestorResponsavel());   // valida antes de alterar
 
+        m.setEstadoMissao(Estado.CONCLUIDA);
+        colonia.setMissoesConcluidas(colonia.getMissoesConcluidas() + 1);
+        for (Habitante h : m.getEquipaParticipantes()) {
+            h.setMissoesRealizadas(h.getMissoesRealizadas() + 1);
+        }
     }
 
     public void registarDescoberta(Missao missao, Habitante responsavel, String tipo, String descricao, LocalDate data) throws SistemaException {
@@ -258,7 +323,7 @@ public class Sistema implements Serializable {
         }
 
         Descoberta descoberta = new Descoberta(proximoIdDescoberta, missao, responsavel, tipo, descricao, data);
-        descobertas.put(descoberta.getIdDescoberta(), descoberta);
+        descobertas.put(descoberta.getIdDesc(), descoberta);
         proximoIdDescoberta++;
         responsavel.registarDescoberta(descoberta);
         responsavel.setDescobertasRegistadas(responsavel.getDescobertasRegistadas() + 1);
@@ -296,7 +361,6 @@ public class Sistema implements Serializable {
         return new ArrayList<>(descobertas.values());
     }
 
-    
     //metodos para os ficheiros
     public void guardar(String FICHEIRO_DADOS) throws IOException {
         try (ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream(FICHEIRO_DADOS))) {

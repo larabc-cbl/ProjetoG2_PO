@@ -84,7 +84,7 @@ public class Colonia implements Serializable {
     }
     
     public String getInformacao() {
-        return String.format("Colónia #%d: %s | Planeta: %s | Habitantes: %d | Gestores: %d | Missões concluídas: %d",
+        return String.format("Colónia %d: %s | Planeta: %s | Habitantes: %d | Gestores: %d | Missões concluídas: %d",
                 idColonia, nomeColonia, planeta, listaHabitantes.size(), listaGestores.size(), getMissoesConcluidas());
     }
 
