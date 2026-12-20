@@ -1,10 +1,21 @@
 package front_end;
 
+import back_end.Colonia;
+import back_end.Descoberta;
 import back_end.Gestor;
+import back_end.Habitante;
 import back_end.Missao;
 import back_end.Sistema;
 import back_end.SistemaException;
+import java.time.LocalDate;
 import java.util.List;
+
+/*
+cria e gere missoes(equipa, inicio, conclusao)
+regista descobertas e acompanha o progresso
+gestor so ve as suas missoes
+
+*/
 
 public class MenuGestor {
 
@@ -93,31 +104,102 @@ public class MenuGestor {
     }
 
     private void adicionarParticipante() {
-
+        //verificar
+        
+        try{
+            Colonia colonia = sistema.getColoniaGestor(gestor);
+            consola.escrever("\nHabitantes da colónia: ");
+            for(Habitante h : colonia.getListaHabitantes()){
+                consola.escrever(" " + h);
+            }
+            int id = consola.lerInteiro("Id do habitante a adicionar (0 para cancelar): ");
+            if(id == 0)
+                return;
+            
+            Habitante h = sistema.procurarHabitante(id);
+            sistema.adicionarParticipante(m, h);
+            consola.escrever("Participante adicionado.");
+        } catch (SistemaException e){
+            consola.escreverErro("Erro: " + e.getMessage());
+        }
     }
 
     private void removerParticipante() {
+        Missao m;//verificar
+        
+        consola.escrever("\nEquipa: ");
+        for(Habitante h : m.getEquipaParticipantes()){
+            consola.escrever(" " + h);
+        }
+        int id = consola.lerInteiro("Id do participante a remover (0 para cancelar): ");
+        if(id == 0)
+            return;
+        
+        try{
+            Habitante h = sistema.procurarHabitante(id);
+            sistema.removerParticipante(m, h);
+            consola.escrever("Participante removido.");
+        } catch(SistemaException e){
+            consola.escreverErro("Erro: " + e.getMessage());
+        }
     }
 
     private void iniciarMissao() {
+        Missao m; //verificar
+        
+        try{
+            sistema.iniciarMissao(m);
+            consola.escrever("Missão iniciada: " + m.getInformacao());
+        } catch(SistemaException e){
+            consola.escreverErro("Erro: " + e.getMessage());
+        }
     }
 
     private void concluirMissao() {
+        Missao m; //verificar 
+        
+        try{
+            sistema.concluirMissao(m);
+            consola.escrever("Missao concluída: " + m.getInformacao());
+        }catch(SistemaException e){
+            consola.escreverErro("Erro: " + e.getMessage());
+        }
     }
 
     private void registarDescobertas() {
+        Missao m; //verificar 
+        
+        consola.escrever("\nEquipa: ");
+        for(Habitante h : m.getEquipaParticipantes()){
+            consola.escrever(" " + h);
+        }
+        
+        int id = consola.lerInteiro("Id do habitante responsável (0 para cancelar): ");
+        if(id == 0)
+            return;
+        
+        String tipo = consola.lerString("Tipo de descoberta: ");
+        String descricao = consola.lerString("Descricao: ");
+        LocalDate data = consola.lerData("Data (aaaa-mm-dd): ");
+        
+        try{
+            Habitante responsavel = sistema.procurarHabitante(id);
+            Descoberta d = sistema.registarDescoberta(m, responsavel, tipo, descricao, data);
+            consola.escrever("Descoberta registada: " + d.getInformacao());
+        } catch(SistemaException e){
+            consola.escreverErro("Erro: " + e.getMessage());
+        }
     }
 
     private void acompanharMissoes() {
-        List<Missao> missoes = sistema.getMissoesGestor(gestor);
+        List<Missao> missoes = gestor.getMissoesSupervisionadas();
         if (missoes.isEmpty()) {
             consola.escrever("Ainda não há missões supervisionadas.");
             return;
         }
         consola.escrever("\nMissões supervisionadas: " + gestor.getNumMissoesSupervisionadas());
         for (Missao m : missoes) {
-            consola.escrever(" " + m.getInformacao()
-                    + " Descobertas: " + sistema.getDescobertasDaMissao(m));
+            consola.escrever(" " + m.getInformacao() + " Descobertas: " + sistema.getDescobertasDaMissao(m).size());
         }
 
         int id = consola.lerInteiro("Id da missão para ver detalhes (0 para voltar): ");
@@ -127,10 +209,19 @@ public class MenuGestor {
 
         try {
             Missao m = sistema.procurarMissaoGestor(id, gestor);
-
             consola.escrever("\nEquipa: ");
-            for ( )
+            for (Habitante h : m.getEquipaParticipantes()){
+                consola.escrever(" " + h);
+            }
+            consola.escrever("Descobertas: ");
+            for(Descoberta d : sistema.getDescobertasDaMissao(m)){
+                consola.escrever(" " + d.getInformacao());
+            }
+        } catch(SistemaException e){
+            consola.escrever("Erro: " + e.getMessage());
         }
     }
+    
+    //verificar
 
 }

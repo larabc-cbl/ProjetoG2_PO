@@ -1,5 +1,9 @@
 package back_end;
 
+/*
+acrescenta a especialidade tecnica
+*/
+
 public class Engenheiro extends Habitante {
 
     private String especialidadeTecnica;
@@ -15,9 +19,10 @@ public class Engenheiro extends Habitante {
         return especialidadeTecnica;
     }
 
-    public void setEspecialidadeTecnica(String especialidadeTecnica) throws SistemaException{
-        if (especialidadeTecnica == null) {
-            throw new SistemaException("A especialidade tecnica e obrigatoria.");
+    //final pq é chamado pelo construtor
+    public final void setEspecialidadeTecnica(String especialidadeTecnica) throws SistemaException{
+        if (especialidadeTecnica == null || especialidadeTecnica.isBlank()) {
+            throw new SistemaException("A especialidade técnica é obrigatória.");
         }
         this.especialidadeTecnica = especialidadeTecnica;
     }
@@ -29,6 +34,6 @@ public class Engenheiro extends Habitante {
 
     @Override
     public String toString() {
-        return super.toString() + " Especialidade tecnica: " + especialidadeTecnica;
+        return super.toString() + " Especialidade técnica: " + especialidadeTecnica;
     }
 }

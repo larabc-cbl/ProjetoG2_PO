@@ -8,10 +8,16 @@ import back_end.Sistema;
 import back_end.SistemaException;
 import java.io.IOException;
 
+/*
+Ponto de entrada do progrma - tem o main e o menu principal
+ao arrancar tenta carregar o estado gravado em ficheiro, se nao existir cria um sistema novo
+depois do login, abre o menu consoante o tipo do utilizador
+*/
+
 public class Aplicacao {
 
     private static final String FICHEIRO_DADOS = "sistema_colonias.dat";
-    private Sistema sistema;
+    private final Sistema sistema;
     private final Consola consola;
 
     public Aplicacao() {
@@ -67,6 +73,7 @@ public class Aplicacao {
             Autenticavel autenticado = sistema.autenticar(email, password);
             consola.escrever("\nSessão iniciada.");
 
+            //escolhe o menu consoante o tipo de utilizador
             if (autenticado instanceof Administrador admin) {
                 new MenuAdministrador(sistema, consola, admin).executar();
             } else if (autenticado instanceof Gestor gestor) {

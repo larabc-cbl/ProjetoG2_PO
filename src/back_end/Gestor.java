@@ -3,6 +3,11 @@ package back_end;
 import java.util.ArrayList;
 import java.util.List;
 
+/*gestor de colonias
+supervisiona missoes, guarda a lista das missoes que superviviona
+numero de missoes supervisionadas é calculado a partir da lista (nunca fica desatualizada)
+*/
+
 public class Gestor extends Utilizador {
 
     private final List<Missao> listaMissoesSupervisionadas;
@@ -16,15 +21,23 @@ public class Gestor extends Utilizador {
     // Métodos get e set
     public List<Missao> getMissoesSupervisionadas() {
         return listaMissoesSupervisionadas;
+        //return new ArrayList<>(listaMissoesSupervisionadas);
     }
 
     //devolve o numero de missoes supervisionadas
     public int getNumMissoesSupervisionadas() {
         return listaMissoesSupervisionadas.size();
     }
+    
+    /*
+    public boolean supervisionaMissoes(){
+        return !listaMissoesSupervisionadas.isEmpty();
+    }*/
 
     // Outros métodos
-    public void adicionarMissaoSupervisionada(Missao missao) {
+    
+    //so o sistema pode alterar a lista
+    void adicionarMissaoSupervisionada(Missao missao) {
         if (missao != null && !listaMissoesSupervisionadas.contains(missao)) {
             listaMissoesSupervisionadas.add(missao);
         }

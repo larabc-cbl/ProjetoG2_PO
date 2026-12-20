@@ -1,5 +1,9 @@
 package back_end;
 
+/*
+só precisa de dizer qual a profissao
+*/
+
 public class Explorador extends Habitante {
 
     // Método construtor

@@ -1,7 +1,7 @@
 package back_end;
 
-/**
- * Email repetido, nome de colónia repetido, participante repetido, ...
+/*
+ é lançada quando se tenta criar alguma coisa que já existe, como o email, colonia, missao
  */
 public class DuplicadoException extends SistemaException {
 

@@ -1,5 +1,7 @@
 package front_end;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 import java.util.Scanner;
 
 public class Consola {
@@ -83,5 +85,21 @@ public class Consola {
         } while (numero == null);
 
         return numero;
+    }
+    
+    public LocalDate lerData(String mensagem){ //le data no formato aaaa-mm-dd
+        LocalDate data = null;
+        
+        do{
+            escrever(mensagem);
+            String texto = scanner.nextLine();
+            try{
+                data = LocalDate.parse(texto);
+            } catch(DateTimeParseException e){
+                escreverErro(texto + " não é uma data válida (use aaaa-mm-dd).");
+            }
+        } while (data == null);
+        
+        return data;
     }
 }

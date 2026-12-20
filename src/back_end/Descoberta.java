@@ -4,9 +4,13 @@ import java.io.Serializable;
 import java.time.LocalDate;
 import java.util.Objects;
 
+/*
+descoberta feita durante uma missão por um habitante
+liga a missão e o habitante responsavel (associacao entre objetos)
+*/
+
 public class Descoberta implements Serializable {
     
-    private static int contadorId = 1;
     private final int idDesc;
     private final Missao missaoAssociada;
     private final Habitante habResponsavel;
@@ -15,13 +19,13 @@ public class Descoberta implements Serializable {
     private LocalDate data;
 
     // Método construtor
-    public Descoberta(int idDesc, Missao missaoAssociada, Habitante habResponsavel, String tipo, String descricao, LocalDate data) {
+    public Descoberta(int idDesc, Missao missaoAssociada, Habitante habResponsavel, String tipo, String descricao, LocalDate data) throws SistemaException {
         this.idDesc = idDesc;
         this.missaoAssociada = missaoAssociada;
         this.habResponsavel = habResponsavel;
-        this.tipo = tipo;
-        this.descricao = descricao;
-        this.data = data;
+        setTipo(tipo);
+        setDescricao(descricao);
+        setData(data);
     }
 
     // Métodos get e set   
@@ -49,33 +53,27 @@ public class Descoberta implements Serializable {
         return data;
     }
 
-    public void setTipo(String tipo) throws SistemaException {
-        if(tipo == null)
-            throw new SistemaException("O Tipo de descoberta é obrigatória!\n");
+    public final void setTipo(String tipo) throws SistemaException {
+        if(tipo == null || tipo.isBlank())
+            throw new SistemaException("O tipo de descoberta é obrigatória!\n");
         this.tipo = tipo;
     }
 
-    public void setDescricao(String descricao) throws SistemaException {
-        if(descricao == null)
-            throw new SistemaException("A Descricao é obrigatória!\n");
+    public final void setDescricao(String descricao) throws SistemaException {
+        if(descricao == null || descricao.isBlank())
+            throw new SistemaException("A descricao é obrigatória!\n");
         this.descricao = descricao;
     }
 
-    public void setData(LocalDate data) throws SistemaException {
+    public final void setData(LocalDate data) throws SistemaException {
         if(data == null)
-            throw new SistemaException("A Data é obrigatória!\n");
+            throw new SistemaException("A data é obrigatória!\n");
         this.data = data;
     }
 
     // Outros métodos
-    public static void atualizarContadorId(int proximoNumero) {
-        if (proximoNumero > contadorId) {
-            contadorId = proximoNumero;
-        }
-    }
-    
     public String getInformacao() {
-        return String.format("Descoberta #%d (%s) [%s] | Missão: %s | Responsável: %s | %s",
+        return String.format("Descoberta %d (%s) [%s] | Missão: %s | Responsável: %s | %s",
                 idDesc, data, tipo, missaoAssociada.getDesignacao(), habResponsavel.getNome(), descricao);
     }
     
@@ -91,5 +89,10 @@ public class Descoberta implements Serializable {
     @Override
     public int hashCode() {
         return Objects.hash(idDesc);
+    }
+    
+    @Override
+    public String toString(){
+        return getInformacao();
     }
 }

@@ -5,9 +5,12 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+/*
+nasce sempre planeada e o Sistema é quem faz as mudanças de estado
+*/
+
 public class Missao implements Serializable {
-    
-    private static int contadorId = 1;
+   
     private final int idMissao;
     private String designacao;
     private String objetivo;
@@ -16,10 +19,13 @@ public class Missao implements Serializable {
     private final List<Habitante> equipaParticipante;
 
     // Método construtor
-    public Missao(int idMissao, String designacao, String objetivo, Gestor gestorResponsavel) {
+    public Missao(int idMissao, String designacao, String objetivo, Gestor gestorResponsavel) throws SistemaException {
+        if(gestorResponsavel == null)
+            throw new SistemaException("A missão precisa de ter um gestor responsável.");
+        
         this.idMissao = idMissao;
-        this.designacao = designacao;
-        this.objetivo = objetivo;
+        setDesignacao(designacao);
+        setObjetivo(objetivo);
         this.gestorResponsavel = gestorResponsavel;
         this.estadoMissao = Estado.PLANEADA;
         this.equipaParticipante = new ArrayList<>();
@@ -50,11 +56,17 @@ public class Missao implements Serializable {
         return equipaParticipante;
     }
 
-    public void setDesignacao(String designacao) {
+    public final void setDesignacao(String designacao) throws SistemaException {
+        if(designacao == null || designacao.isBlank()){
+            throw new SistemaException("A designacao da missão é obrigatória.");
+        }
         this.designacao = designacao;
     }
 
-    public void setObjetivo(String objetivo) {
+    public final void setObjetivo(String objetivo)  throws SistemaException {
+        if(objetivo == null || objetivo.isBlank()){
+            throw new SistemaException("O objetivo da missão é obrigatório.");
+        }
         this.objetivo = objetivo;
     }
 
@@ -62,17 +74,21 @@ public class Missao implements Serializable {
         this.gestorResponsavel = gestorResponsavel;
     }
 
-    public void setEstadoMissao(Estado estadoMissao) {
+    //só void pq o estado só muda em Sistema
+    void setEstadoMissao(Estado estadoMissao) {
         this.estadoMissao = estadoMissao;
     }
 
-    // Outros métodos
-    public static void atualizarContadorId(int proximoNumero) {
-        if (proximoNumero > contadorId) {
-            contadorId = proximoNumero;
-        }
+    void adicionarParticipante(Habitante h){
+        if(h != null && !equipaParticipante.contains(h))
+            equipaParticipante.add(h);
     }
     
+    void removerParticipante(Habitante h){
+        equipaParticipante.remove(h);
+    }
+
+    // Outros métodos
     public String getInformacao() {
         return String.format("Missão %d: %s | Estado: %s | Gestor: %s | Equipa: %d | Objetivo: %s",
                 idMissao, designacao, estadoMissao, gestorResponsavel.getNome(), equipaParticipante.size(), objetivo);
@@ -90,5 +106,10 @@ public class Missao implements Serializable {
     @Override
     public int hashCode() {
         return Objects.hash(idMissao);
+    }
+    
+    @Override
+    public String toString(){
+        return getInformacao();
     }
 }

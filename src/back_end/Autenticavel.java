@@ -1,5 +1,11 @@
 package back_end;
 
+/*
+define o "contrato" de quem se pode autenticar no sistema
+quem a implementa, neste caso o utilizador, é obrigado a ter os metodos aqui declarados
+permite ao Sistema.autenticar() trabalhar com qualquer tipo de utilizador
+*/
+
 public interface Autenticavel {
 
     boolean autenticar(String password);

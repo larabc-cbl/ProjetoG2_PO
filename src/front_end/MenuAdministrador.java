@@ -10,6 +10,11 @@ import back_end.Sistema;
 import back_end.SistemaException;
 import java.util.List;
 
+/*
+gere habitantes, gestores e colonias e monitoriza o sistema
+nao tem regras, manda tudo para o sistema
+*/
+
 public class MenuAdministrador {
 
     private final Sistema sistema;
@@ -25,7 +30,7 @@ public class MenuAdministrador {
     public void executar() {
         String opcoesAdministrador[] = {
             "Adicionar / Remover habitantes e gestores",
-            "Criar e gerir colónias",
+            "Criar e Gerir colónias",
             "Monitorizar estatísticas e progresso das missões",
             "Terminar sessão"
         };
@@ -119,16 +124,18 @@ public class MenuAdministrador {
         } while (opcao != opcoesColonias.length);
     }
 
-    private void listarHabitantes() {
+    //devolve false caso nao haja nada para listar
+    private boolean listarHabitantes() {
         List<Habitante> habitantes = sistema.getHabitantes();
         if (habitantes.isEmpty()) {
             consola.escrever("Ainda não existem habitantes.");
-            return;
+            return false;
         }
         consola.escrever("\nHabitantes: ");
         for (Habitante h : habitantes) {
             consola.escrever(" " + h);
         }
+        return true;
     }
 
     private void adicionarHabitante() {
@@ -159,7 +166,7 @@ public class MenuAdministrador {
 
         try {
             Habitante h;
-            if (tipo == 1) {
+            if (tipo == 1) { //cada tipo pede o seu dado especifico
                 String area = consola.lerString("Área científica: ");
                 h = sistema.registarCientista(nome, email, password, area, colonia);
             } else if (tipo == 2) {
@@ -172,7 +179,7 @@ public class MenuAdministrador {
         } catch (SistemaException e) {
             consola.escreverErro("Erro: " + e.getMessage());
         }
-    }
+    } //verificar
 
     private void removerHabitante() {
         listarHabitantes();
@@ -190,7 +197,7 @@ public class MenuAdministrador {
         } catch (SistemaException e) {
             consola.escreverErro("Erro: " + e.getMessage());
         }
-    }
+    } //verificar
 
     private void listarGestores() {
         List<Gestor> gestores = sistema.getGestores();
@@ -202,7 +209,7 @@ public class MenuAdministrador {
         for (Gestor g : gestores) {
             consola.escrever(" " + g);
         }
-    }
+    } //verificar
 
     private void adicionarGestor() {
         if (sistema.getColonias().isEmpty()) {
@@ -233,7 +240,7 @@ public class MenuAdministrador {
         } catch (SistemaException e) {
             consola.escreverErro("Erro: " + e.getMessage());
         }
-    }
+    } //verificar
 
     private void removerGestor() {
         listarGestores();
@@ -251,7 +258,7 @@ public class MenuAdministrador {
         } catch (SistemaException e) {
             consola.escreverErro("Erro: " + e.getMessage());
         }
-    }
+    } //verificar
 
     private void listarColonia() {
         List<Colonia> colonias = sistema.getColonias();
@@ -263,7 +270,7 @@ public class MenuAdministrador {
         for (Colonia h : colonias) {
             consola.escrever(" " + c.getInformacao);
         }
-    }
+    } //verificar
 
     private void criarColonia() {
         String nome = consola.lerString("Nome da colónia: ");
@@ -275,7 +282,7 @@ public class MenuAdministrador {
         } catch (SistemaException e) {
             consola.escrever("Erro: " + e.getMessage());
         }
-    }
+    } //verificar
 
     private void editarColonia() {
         listarColonia();
@@ -295,7 +302,7 @@ public class MenuAdministrador {
         } catch (SistemaException e) {
             consola.escreverErro("Erro: " + e.getMessage());
         }
-    }
+    } //verificar
 
     private void removerColonia() {
         listarColonia();
@@ -313,7 +320,7 @@ public class MenuAdministrador {
         } catch (SistemaException e) {
             consola.escreverErro("Erro: " + e.getMessage());
         }
-    }
+    } //verificar
 
     private void monitorizarMissoes() {
         consola.escrever("Colónias: " + sistema.getColonias().size());
@@ -337,4 +344,6 @@ public class MenuAdministrador {
             consola.escrever(" " + m.getInformacao());
         }
     }
+    
+    //verificar
 }

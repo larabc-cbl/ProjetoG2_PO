@@ -1,5 +1,10 @@
 package back_end;
 
+/*
+gere colonias habitantes e gestores
+nao tem dados proprios pq herda de utilizador
+*/
+
 public class Administrador extends Utilizador {
 
     // Método construtor

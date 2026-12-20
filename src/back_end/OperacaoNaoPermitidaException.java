@@ -1,8 +1,8 @@
 package back_end;
 
-/**
- * Regras violadas: remover colónia com habitantes, concluir missão que não está
- * em curso, ...
+/*
+ lançada quando uma regra é violada
+ex: remover colonia com habitantes, concluir missao que nã esta em curso
  */
 public class OperacaoNaoPermitidaException extends SistemaException {
 

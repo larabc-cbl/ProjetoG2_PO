@@ -1,9 +1,15 @@
 package front_end;
 
+import back_end.Descoberta;
 import back_end.Habitante;
 import back_end.Missao;
 import back_end.Sistema;
 import back_end.SistemaException;
+
+/*
+cientista, engenheiro ou explorador
+só faz perguntas e mostra resultados, regras no sistema
+*/
 
 public class MenuHabitante {
 
@@ -45,7 +51,7 @@ public class MenuHabitante {
     }
 
     private void verEditarDados() {
-        consola.escrever("\nDados atuais: " + habitante.toString());
+        consola.escrever("\nDados atuais: " + habitante.toString()); //ver a que esta no chat e perguntar pa mudou
         consola.escrever("Deseja editar dados?");
         if (consola.lerInteiro(new String[]{"Sim", "Não"}) == 2) {
             return;
@@ -54,7 +60,7 @@ public class MenuHabitante {
         String novoNome = consola.lerString("Novo nome: ");
         String novoEmail = consola.lerString("Novo email: ");
 
-        try {
+        try { //ver a que esta no chat e perguntar pa mudou
             habitante.setNome(novoNome);
             habitante.setEmail(novoEmail);
             consola.escrever("Dados atualizados: " + habitante.toString());
@@ -64,19 +70,13 @@ public class MenuHabitante {
     }
 
     private void verMissoes() {
-        consola.escrever("\nMissões em que participa: ");
-        boolean encontrou = false;
-        for (Missao m : sistema.getMissoes()) {
-            if (m.getEquipaParticipantes().contains(habitante)) {
-                consola.escrever("ID Missão: " + m.getIdMissao()
-                        + "Designacao: " + m.getDesignacao()
-                        + "Estado: " + m.getEstadoMissao()
-                        + "Objetivo: " + m.getObjetivo());
-                encontrou = true;
-            }
+        if(habitante.getMissoes().isEmpty()){
+            consola.escrever("Ainda não participa em nenhuma missão.");
+            return;
         }
-        if (!encontrou) {
-            consola.escrever("Ainda nao participa em nenhuma missão.");
+        consola.escrever("\nMissões em que participa: ");
+        for (Missao m : sistema.getMissoes()) {
+            consola.escrever(" " + m.getInformacao());
         }
     }
 
@@ -85,6 +85,9 @@ public class MenuHabitante {
         consola.escrever("Profissão: " + habitante.getProfissao());
         consola.escrever("Missões Realizadas: " + habitante.getMissoesRealizadas());
         consola.escrever("Descobertas Registadas: " + habitante.getDescobertasRegistadas());
+        for(Descoberta d : habitante.getDescobertas()){ //perguntar o que isto faz
+            consola.escrever(" - " + d.getInformacao());
+        }
     }
 
 }

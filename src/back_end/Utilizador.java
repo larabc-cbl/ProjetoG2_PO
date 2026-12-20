@@ -3,12 +3,16 @@ package back_end;
 import java.io.Serializable;
 import java.util.Objects;
 
-//O implements Serializable funciona como um "selo" que autoriza o Java a converter os teus objetos 
-//(como o Sistema, as colónias, os habitantes e as missões) numa sequência de bytes para 
-//serem gravados num ficheiro no disco rígido e recuperados mais tarde.
+/*
+classe abstrata de todos os utilizadores(admin, gestor, habitante)
+guarda o que lhes é comum (herança)
+abstrata pq nuca se cria um utilizador generico
+implementa Seriazable para poder ser gravada em ficheiros
+*/
+
 public abstract class Utilizador implements Autenticavel, Serializable {
 
-    private final int id; //é final pq o valor só pode ser atribuido 
+    private final int id;  //final pq nunca muda depois de criado
     private String nome;
     private String email;
     private String password;
@@ -16,7 +20,7 @@ public abstract class Utilizador implements Autenticavel, Serializable {
     // Método construtor
     public Utilizador(int id, String nome, String email, String password) throws SistemaException {
         this.id = id;
-        setNome(nome);
+        setNome(nome);  //usa setters para reaproveitar as validacooes
         setEmail(email);
         setPassword(password);
     }
@@ -35,23 +39,24 @@ public abstract class Utilizador implements Autenticavel, Serializable {
         return email;
     }
 
-    public void setNome(String nome) throws SistemaException {
-        if (nome == null) {
-            throw new SistemaException("O Nome e obrigatorio!\n");
+    //sao final pq sao chamados pelo contrutor, por isso nenhum descendente os pode alterar
+    public final void setNome(String nome) throws SistemaException {
+        if (nome == null || nome.isBlank()) {
+            throw new SistemaException("O nome é obrigatório!\n");
         }
         this.nome = nome;
     }
 
-    public void setEmail(String email) throws SistemaException {
+    public final void setEmail(String email) throws SistemaException {
         if (email == null || !email.contains("@")) {
-            throw new SistemaException("Email invalido!\n");
+            throw new SistemaException("Email inválido!\n");
         }
         this.email = email;
     }
 
-    public void setPassword(String password) throws SistemaException {
+    public final void setPassword(String password) throws SistemaException {
         if (password == null || password.length() < 4) {
-            throw new SistemaException("Palavra passe invalida! Deve ter no minimo 4 caracteres.\n");
+            throw new SistemaException("Palavra passe inválida! Deve ter no minimo 4 caracteres.\n");
         }
         this.password = password;
     }
@@ -64,6 +69,7 @@ public abstract class Utilizador implements Autenticavel, Serializable {
         return this.password.equals(password);
     }
     
+    //dois utilizadores sao iguais se tiverem o msm id
     @Override
     public boolean equals(Object o) {
         if (this == o) 

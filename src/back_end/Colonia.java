@@ -5,9 +5,15 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+/*
+colonia humana num planeta
+agrupa os habitantes, os gestores e as missoes
+o id é gerado pelo Sistema (mapa id - colonia)
+o numero de missoes concluidas é calculado
+*/
+
 public class Colonia implements Serializable {
     
-    private static int contadorId = 1;
     private final int idColonia;
     private String nomeColonia;
     private String planeta;
@@ -16,10 +22,10 @@ public class Colonia implements Serializable {
     private final List<Gestor> listaGestores;
     private final List<Missao> listaMissoes;
 
-    public Colonia(int idColonia, String nomeColonia, String planeta) {
+    public Colonia(int idColonia, String nomeColonia, String planeta) throws SistemaException {
         this.idColonia = idColonia;
-        this.nomeColonia = nomeColonia;
-        this.planeta = planeta;
+        setNomeColonia(nomeColonia);
+        setPlaneta(planeta);
         this.missoesConcluidas = 0;
         this.listaHabitantes = new ArrayList<>();
         this.listaGestores = new ArrayList<>();
@@ -40,30 +46,25 @@ public class Colonia implements Serializable {
     }
 
     public int getMissoesConcluidas() {
-        return missoesConcluidas;
+        int totalMC = 0;
+        for(Missao m : listaMissoes){
+            if(m.getEstadoMissao() == Estado.CONCLUIDA)
+                totalMC++;
+        }
+        return totalMC;
     }
 
-    public List<Habitante> getListaHabitantes() {
-        return listaHabitantes;
-    }
-
-    public List<Gestor> getListaGestores() {
-        return listaGestores;
-    }
-
-    public List<Missao> getListaMissoes() {
-        return listaMissoes;
-    }
-
-    public void setNomeColonia(String nomeColonia) throws SistemaException {
-        if(nomeColonia == null)
-            throw new SistemaException("O Nome da Colonia é obrigatório!\n");
+    public final void setNomeColonia(String nomeColonia) throws SistemaException{
+        if(nomeColonia == null || nomeColonia.isBlank()){
+            throw new SistemaException("O nome da colónia é obrigatótio.");
+        }
         this.nomeColonia = nomeColonia;
     }
-
-    public void setPlaneta(String planeta) throws SistemaException {
-        if(planeta == null)
-            throw new SistemaException("O Planeta é obrigatório!\n");
+    
+    public final void setPlaneta(String planeta) throws SistemaException{
+        if(planeta == null || planeta.isBlank()){
+            throw new SistemaException("O planetaa é obrigatótio.");
+        }
         this.planeta = planeta;
     }
 
@@ -71,23 +72,49 @@ public class Colonia implements Serializable {
         this.missoesConcluidas = missoesConcluidas;
     }
 
-    // Outros métodos
-    public static void atualizarContadorId(int proximoNumero) {
-        if (proximoNumero > contadorId) {
-            contadorId = proximoNumero;
-        }
-    }
-    
-    public void adicionarHabitante(Habitante h) { 
+    // Outros métodos - só void pq só o Sistema os chama
+    void adicionarHabitante(Habitante h) { 
         if(h != null && !listaHabitantes.contains(h))
             listaHabitantes.add(h);
+    }
+    
+    void removerHabitante(Habitante h){
+        listaHabitantes.remove(h);
+    }
+    
+    void adicionarHabitante(Gestor g) { 
+        if(g != null && !listaGestores.contains(g))
+            listaGestores.add(g);
+    }
+    
+    void removerGestor(Gestor g){
+        listaGestores.remove(g);
+    }
+    
+    void adicionarMissao(Missao m){
+        if(m != null && !listaMissoes.contains(m))
+            listaMissoes.add(m);
     }
     
     public String getInformacao() {
         return String.format("Colónia %d: %s | Planeta: %s | Habitantes: %d | Gestores: %d | Missões concluídas: %d",
                 idColonia, nomeColonia, planeta, listaHabitantes.size(), listaGestores.size(), getMissoesConcluidas());
     }
+    
+    public List<Gestor> getListaGestores() {
+        return listaGestores;
+    }
 
+    public List<Missao> getListaMissoes() {
+        return listaMissoes;
+    }
+    
+    public List<Habitante> getListaHabitantes() {
+        return listaHabitantes;
+    }
+    
+    
+    //igualdade só pelo id
     @Override
     public boolean equals(Object o) {
         if (this == o) 
