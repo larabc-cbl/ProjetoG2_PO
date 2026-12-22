@@ -47,19 +47,7 @@ public class Sistema implements Serializable {
     
     //Outros métodos
     
-    //método get para usar em MenuGestor
-    public List<Descoberta> getDescobertasDaMissao(Missao m) {
-        List<Descoberta> lista = new ArrayList<>();
-        if (m == null) {
-            return lista;
-        }
-        for (Descoberta d : descobertas.values()) {
-            if (m.equals(d.getMissaoAssociada())) {
-                lista.add(d);
-            }
-        }
-        return lista;
-    }
+
     
     //devolve o utilizador autenticado ou lança exceção
     public Autenticavel autenticar(String email, String password) throws SistemaException {
@@ -386,7 +374,21 @@ public class Sistema implements Serializable {
     public List<Descoberta> getDescobertas() {
         return new ArrayList<>(descobertas.values());
     }
-
+    
+    //método get para usar em MenuGestor
+    public List<Descoberta> getDescobertasDaMissao(Missao m) {
+        List<Descoberta> lista = new ArrayList<>();
+        if (m == null) {
+            return lista;
+        }
+        for (Descoberta d : descobertas.values()) {
+            if (m.equals(d.getMissaoAssociada())) {
+                lista.add(d);
+            }
+        }
+        return lista;
+    }
+    
     //métodos para os ficheiros - persistência
     public void guardar(String ficheiro) throws IOException {
         try (ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream(ficheiro))) {
