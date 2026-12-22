@@ -252,5 +252,4 @@ public class MenuGestor {
             consola.escrever("Erro: " + e.getMessage());
         }
     }
-    //verificar
 }

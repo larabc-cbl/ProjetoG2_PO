@@ -55,10 +55,6 @@ public abstract class Habitante extends Utilizador {
             listaMissoes.add(missao);
     }
     
-    void removerMissao(Missao missao){
-        listaMissoes.remove(missao);
-    }
-    
     void registarDescoberta(Descoberta descoberta) {
         if(descoberta != null && !listaDescobertas.contains(descoberta))
             listaDescobertas.add(descoberta);

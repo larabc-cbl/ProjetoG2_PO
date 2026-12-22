@@ -48,8 +48,17 @@ public class Sistema implements Serializable {
     //Outros métodos
     
     //método get para usar em MenuGestor
-    public Iterable<Descoberta> getDescobertasDaMissao(Missao m) {
-        
+    public List<Descoberta> getDescobertasDaMissao(Missao m) {
+        List<Descoberta> lista = new ArrayList<>();
+        if (m == null) {
+            return lista;
+        }
+        for (Descoberta d : descobertas.values()) {
+            if (m.equals(d.getMissaoAssociada())) {
+                lista.add(d);
+            }
+        }
+        return lista;
     }
     
     //devolve o utilizador autenticado ou lança exceção
@@ -158,14 +167,14 @@ public class Sistema implements Serializable {
         return explorador;
     }
 
-    //Edita o nome e email, 
+    //Edita o nome e email do habitante, permitindo manter o próprio email
     public void atualizarHabitante(Habitante h, String nome, String email) throws SistemaException {
         if(h == null)
             throw new SistemaException("Habitante inválido.");
         verificarEmailDuplicado(email);
         h.setEmail(email);
         h.setNome(nome);
-    }//verificar !!!!!!!!!!!!!!
+    }
 
     //não se remove um habitante com descobertas ou com missões
     public void removerHabitante(Habitante h) throws SistemaException {
@@ -320,7 +329,7 @@ public class Sistema implements Serializable {
         Colonia colonia = getColoniaGestor(m.getGestorResponsavel());   // valida antes de alterar
 
         m.setEstadoMissao(Estado.CONCLUIDA);
-    } //verificar !!!!!!!!!!!!!!!!!!!!!!!!!!!!
+    }
 
     //descobertas
     public Descoberta registarDescoberta(Missao missao, Habitante responsavel, String tipo, String descricao, LocalDate data) throws SistemaException {
@@ -339,9 +348,7 @@ public class Sistema implements Serializable {
         proximoIdDescoberta++;
         responsavel.registarDescoberta(descoberta);
         return descoberta;
-    }//verificar !!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-
-    //verificar !!!!!!!!!!!!!!!!!!!!!!!
+    }
     
     //getters das listas 
     //temos gets aqui porque estão a retornar coleções globais do sistema que só existem dentro da classe Sistema
@@ -401,6 +408,8 @@ public class Sistema implements Serializable {
     }
 
     private void verificarEmailDuplicado(String email) throws DuplicadoException {
+        if(email == null)
+            return;
         for (Utilizador u : utilizadores.values()) {
             if (u.getEmail().equalsIgnoreCase(email)) {
                 throw new DuplicadoException("Já existe um utilizador registado com esse email.");
