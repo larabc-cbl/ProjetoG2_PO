@@ -267,8 +267,8 @@ public class MenuAdministrador {
             return;
         }
         consola.escrever("\nColónias: ");
-        for (Colonia h : colonias) {
-            consola.escrever(" " + c.getInformacao);
+        for (Colonia c : colonias) {
+            consola.escrever(" " + c.getInformacao());
         }
     } //verificar
 

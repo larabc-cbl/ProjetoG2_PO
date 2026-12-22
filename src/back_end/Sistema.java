@@ -194,12 +194,7 @@ public class Sistema implements Serializable {
     
     //colónias
     public Colonia registarColonia(String nome, String planeta) throws SistemaException {
-        for (Colonia c : colonias.values()) {
-            if (c.getNomeColonia().equalsIgnoreCase(nome) && c.getPlaneta().equalsIgnoreCase(planeta)) {
-                throw new DuplicadoException("Já existe uma colonia com este nome neste planeta");
-            }
-        }
-
+        verificarColoniaDuplicada(nome, planeta, null);
         Colonia colonia = new Colonia(proximoIdColonia, nome, planeta);
         colonias.put(colonia.getIdColonia(), colonia);
         proximoIdColonia++;
@@ -207,11 +202,7 @@ public class Sistema implements Serializable {
     }
 
     public void editarColonia(Colonia c, String nome, String planeta) throws SistemaException {
-        for (Colonia outra : colonias.values()) {
-            if (outra != c && outra.getNomeColonia().equalsIgnoreCase(nome) && outra.getPlaneta().equalsIgnoreCase(planeta)) {
-                throw new DuplicadoException("Já existe uma colónia com este nome neste planeta.");
-            }
-        }
+        verificarColoniaDuplicada(nome, planeta, c);
         c.setNomeColonia(nome);
         c.setPlaneta(planeta);
     }//verificar !!!!!!!!!!!!!!!!!!

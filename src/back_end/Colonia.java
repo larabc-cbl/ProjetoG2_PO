@@ -126,8 +126,7 @@ public class Colonia implements Serializable {
             return true;
         if (!(o instanceof Colonia outra)) 
             return false;
-        return idColonia == outra.idColonia
-                || (nomeColonia.equalsIgnoreCase(outra.nomeColonia) && planeta.equalsIgnoreCase(outra.planeta));
+        return idColonia == outra.idColonia;
     }
 
     @Override

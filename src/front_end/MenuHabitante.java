@@ -51,7 +51,7 @@ public class MenuHabitante {
     }
 
     private void verEditarDados() {
-        consola.escrever("\nDados atuais: " + habitante.toString()); //ver a que esta no chat e perguntar pa mudou
+        consola.escrever("\nDados atuais: " + habitante.toString());
         consola.escrever("Deseja editar dados?");
         if (consola.lerInteiro(new String[]{"Sim", "Não"}) == 2) {
             return;
@@ -60,9 +60,8 @@ public class MenuHabitante {
         String novoNome = consola.lerString("Novo nome: ");
         String novoEmail = consola.lerString("Novo email: ");
 
-        try { //ver a que esta no chat e perguntar pa mudou
-            habitante.setNome(novoNome);
-            habitante.setEmail(novoEmail);
+        try { 
+            sistema.atualizarHabitante(habitante, novoNome, novoEmail);
             consola.escrever("Dados atualizados: " + habitante.toString());
         } catch (SistemaException e) {
             consola.escrever("Erro ao atualizar dados: " + e.getMessage());
@@ -75,7 +74,7 @@ public class MenuHabitante {
             return;
         }
         consola.escrever("\nMissões em que participa: ");
-        for (Missao m : sistema.getMissoes()) {
+        for (Missao m : habitante.getMissoes()) {
             consola.escrever(" " + m.getInformacao());
         }
     }
