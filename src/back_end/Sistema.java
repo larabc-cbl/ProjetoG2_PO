@@ -113,7 +113,7 @@ public class Sistema implements Serializable {
         Administrador admin = new Administrador(proximoIdUtilizador, nome, email, password);
         utilizadores.put(admin.getId(), admin);
         proximoIdUtilizador++;
-    } //verificar
+    } //verificar!!!!!!!!!!!!!!!!!!!!!!!!
 
     public Gestor registarGestor(String nome, String email, String password, Colonia colonia) throws SistemaException {
         verificarEmailDuplicado(email);
@@ -175,7 +175,7 @@ public class Sistema implements Serializable {
         }
         
         for (Colonia c : colonias.values()) {
-            c.getListaHabitantes().remove(h);
+            c.removerHabitante(h);
         }
         utilizadores.remove(h.getId());
     }
@@ -187,7 +187,7 @@ public class Sistema implements Serializable {
         }
 
         for (Colonia c : colonias.values()) {
-            c.getListaGestores().remove(g);
+            c.removerGestor(g);
         }
         utilizadores.remove(g.getId());
     }
@@ -266,7 +266,7 @@ public class Sistema implements Serializable {
             throw new OperacaoNaoPermitidaException("O habitante já faz parte da equipa");
         }
 
-        m.getEquipaParticipantes().add(h);
+        m.adicionarParticipante(h);
         h.registarMissaoRealizada(m);
     }
 
@@ -283,7 +283,7 @@ public class Sistema implements Serializable {
             }
         }
 
-        m.getEquipaParticipantes().remove(h);
+        m.removerParticipante(h);
         h.getMissoes().remove(m);
     }
 
@@ -305,7 +305,6 @@ public class Sistema implements Serializable {
         if (m.getEstadoMissao() != Estado.EM_CURSO) {
             throw new OperacaoNaoPermitidaException("Só é possível concluir missões em curso.");
         }
-        Colonia colonia = getColoniaGestor(m.getGestorResponsavel());   // valida antes de alterar
 
         m.setEstadoMissao(Estado.CONCLUIDA);
     }

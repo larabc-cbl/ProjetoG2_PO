@@ -53,7 +53,7 @@ public class Missao implements Serializable {
     }
 
     public List<Habitante> getEquipaParticipantes() {
-        return equipaParticipante;
+        return new ArrayList<>(equipaParticipante);
     }
 
     public final void setDesignacao(String designacao) throws SistemaException {

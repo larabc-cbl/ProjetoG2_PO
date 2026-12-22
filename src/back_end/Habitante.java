@@ -38,13 +38,11 @@ public abstract class Habitante extends Utilizador {
     }
 
     public List<Missao> getMissoes() {
-        return listaMissoes;
-        //return new ArrayList<>(listaMissoes);
+        return new ArrayList<>(listaMissoes);
     }
 
     public List<Descoberta> getDescobertas() {
-        return listaDescobertas;
-        //return new ArrayList<>(listaDescobertas);
+        return new ArrayList<>(listaDescobertas);
     }
 
 

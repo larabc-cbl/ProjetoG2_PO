@@ -107,15 +107,15 @@ public class Colonia implements Serializable {
     }
     
     public List<Gestor> getListaGestores() {
-        return listaGestores;
+        return new ArrayList<>(listaGestores);
     }
 
     public List<Missao> getListaMissoes() {
-        return listaMissoes;
+        return new ArrayList<>(listaMissoes);
     }
     
     public List<Habitante> getListaHabitantes() {
-        return listaHabitantes;
+       return new ArrayList<>(listaHabitantes);
     }
     
     

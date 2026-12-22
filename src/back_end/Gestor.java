@@ -20,8 +20,7 @@ public class Gestor extends Utilizador {
 
     // Métodos get e set
     public List<Missao> getMissoesSupervisionadas() {
-        return listaMissoesSupervisionadas;
-        //return new ArrayList<>(listaMissoesSupervisionadas);
+        return new ArrayList<>(listaMissoesSupervisionadas);
     }
 
     //devolve o número de missões supervisionadas
