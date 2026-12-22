@@ -9,8 +9,8 @@ import back_end.SistemaException;
 import java.io.IOException;
 
 /*
-Ponto de entrada do progrma - tem o main e o menu principal
-ao arrancar tenta carregar o estado gravado em ficheiro, se nao existir cria um sistema novo
+Ponto de entrada do programa - tem o main e o menu principal
+ao arrancar tenta carregar o estado gravado em ficheiro, se não existir cria um sistema novo
 depois do login, abre o menu consoante o tipo do utilizador
 */
 

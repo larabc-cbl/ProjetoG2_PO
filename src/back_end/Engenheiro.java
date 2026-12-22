@@ -1,7 +1,7 @@
 package back_end;
 
 /*
-acrescenta a especialidade tecnica
+acrescenta a especialidade técnica
 */
 
 public class Engenheiro extends Habitante {

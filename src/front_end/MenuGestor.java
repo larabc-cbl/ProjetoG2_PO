@@ -5,6 +5,7 @@ import back_end.Descoberta;
 import back_end.Gestor;
 import back_end.Habitante;
 import back_end.Missao;
+import back_end.NaoEncontradoException;
 import back_end.Sistema;
 import back_end.SistemaException;
 import java.time.LocalDate;
@@ -13,8 +14,7 @@ import java.util.List;
 /*
 cria e gere missoes(equipa, inicio, conclusao)
 regista descobertas e acompanha o progresso
-gestor so ve as suas missoes
-
+gestor só vê as suas missões
 */
 
 public class MenuGestor {
@@ -102,9 +102,32 @@ public class MenuGestor {
             consola.escreverErro("Erro: " + e.getMessage());
         }
     }
+    
+    private Missao escolherMissaoGestor() {
+        List<Missao> missoes = gestor.getMissoesSupervisionadas();
+        if (missoes.isEmpty()) {
+            consola.escrever("Ainda não supervisiona nenhuma missão.");
+            return null;
+        }
+        for (Missao m : missoes) {
+            consola.escrever(" " + m.getInformacao());
+        }
+        int id = consola.lerInteiro("Id da missão (0 para cancelar): ");
+        if (id == 0) 
+            return null;
+        
+        try {
+            return sistema.procurarMissaoGestor(id, gestor);
+        } catch (NaoEncontradoException e) {
+            consola.escreverErro("Erro: " + e.getMessage());
+            return null;
+        }
+    }
 
     private void adicionarParticipante() {
-        //verificar
+        Missao m = escolherMissaoGestor();
+        if(m == null)
+            return;
         
         try{
             Colonia colonia = sistema.getColoniaGestor(gestor);
@@ -125,7 +148,9 @@ public class MenuGestor {
     }
 
     private void removerParticipante() {
-        Missao m;//verificar
+        Missao m = escolherMissaoGestor();
+        if(m == null)
+            return;
         
         consola.escrever("\nEquipa: ");
         for(Habitante h : m.getEquipaParticipantes()){
@@ -145,7 +170,9 @@ public class MenuGestor {
     }
 
     private void iniciarMissao() {
-        Missao m; //verificar
+        Missao m = escolherMissaoGestor();
+        if(m == null)
+            return;
         
         try{
             sistema.iniciarMissao(m);
@@ -156,7 +183,9 @@ public class MenuGestor {
     }
 
     private void concluirMissao() {
-        Missao m; //verificar 
+        Missao m = escolherMissaoGestor();
+        if(m == null)
+            return;
         
         try{
             sistema.concluirMissao(m);
@@ -167,7 +196,9 @@ public class MenuGestor {
     }
 
     private void registarDescobertas() {
-        Missao m; //verificar 
+        Missao m = escolherMissaoGestor();
+        if(m == null)
+            return;
         
         consola.escrever("\nEquipa: ");
         for(Habitante h : m.getEquipaParticipantes()){
@@ -221,7 +252,5 @@ public class MenuGestor {
             consola.escrever("Erro: " + e.getMessage());
         }
     }
-    
     //verificar
-
 }

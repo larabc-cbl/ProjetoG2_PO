@@ -6,10 +6,10 @@ import java.util.List;
 import java.util.Objects;
 
 /*
-colonia humana num planeta
-agrupa os habitantes, os gestores e as missoes
+colónia humana num planeta
+agrupa os habitantes, os gestores e as missões
 o id é gerado pelo Sistema (mapa id - colonia)
-o numero de missoes concluidas é calculado
+o número de missões concluídas é calculado
 */
 
 public class Colonia implements Serializable {
@@ -89,6 +89,11 @@ public class Colonia implements Serializable {
     
     void removerGestor(Gestor g){
         listaGestores.remove(g);
+    }
+    
+     void adicionarGestor(Gestor g) {
+        if(g != null && !listaGestores.contains(g))
+            listaGestores.add(g);
     }
     
     void adicionarMissao(Missao m){

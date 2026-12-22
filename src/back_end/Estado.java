@@ -1,8 +1,8 @@
 package back_end;
 
 /*
-estados possiveis de uma missao
-ao usarmos unum garantimos ue so existem os estados declarados
+estados possíveis de uma missão
+ao usarmos enum garantimos que só existem os estados declarados
 */
 public enum Estado {
     PLANEADA("Planeada"),

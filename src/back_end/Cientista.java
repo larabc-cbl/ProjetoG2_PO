@@ -1,7 +1,7 @@
 package back_end;
 
 /*
-acrescenta a área cientifica
+acrescenta a área científica
 */
 
 public class Cientista extends Habitante {
@@ -19,7 +19,7 @@ public class Cientista extends Habitante {
         return areaCientifica;
     }
 
-    //final pq é chamado pelo construtor
+    //final porque é chamado pelo construtor
     public final void setAreaCientifica(String areaCientifica) throws SistemaException {
         if (areaCientifica == null || areaCientifica.isBlank()) {
             throw new SistemaException("A área científica é obrigatória.");

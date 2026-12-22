@@ -1,7 +1,7 @@
 package back_end;
 
 /*
-só precisa de dizer qual a profissao
+só precisa de dizer qual a profissão
 */
 
 public class Explorador extends Habitante {

@@ -2,7 +2,7 @@ package back_end;
 
 /*
 gere colonias habitantes e gestores
-nao tem dados proprios pq herda de utilizador
+nao tem dados próprios porque herda de utilizador
 */
 
 public class Administrador extends Utilizador {

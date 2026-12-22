@@ -1,7 +1,7 @@
 package back_end;
 
 /*
-lancada quando se procura um entidade por id e ela nao existe
+lançada quando se procura um entidade por id e ela não existe
 */
 
 public class NaoEncontradoException extends SistemaException {

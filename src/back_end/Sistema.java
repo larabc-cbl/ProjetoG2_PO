@@ -15,10 +15,10 @@ import java.util.Map;
 /*
 classe central do back_end
 guarda tudo em HashMap(id, objeto)
-gera os ids com contadores proprios por tipo de entidade
-contem as regras e lança excecoes quando sao violadas
-implementa Seriazable p/ gravar tudo o que o Sistema referencia
-front_end nunca mexe nos mapas, apenas chama os metodos
+gera os ids com contadores próprios por tipo de entidade
+contém as regras e lança exceções quando são violadas
+implementa Seriazable p/ gravar tudo o que o Sistema referência
+front_end nunca mexe nos mapas, apenas chama os métodos
 */
 
 public class Sistema implements Serializable {
@@ -34,17 +34,25 @@ public class Sistema implements Serializable {
     private int proximoIdColonia = 1;
     private int proximoIdMissao = 1;
     private int proximoIdDescoberta = 1;
-
-    //cria logo um admin p/ ser possivel entrar no sistema
+    
+    
+    //Método construtor
+    //cria logo um admin p/ ser possível entrar no sistema
     public Sistema() throws SistemaException {
         Administrador admin = new Administrador(proximoIdUtilizador, "Admin Principal", "admin@principal.pt", "admin123");
         utilizadores.put(admin.getId(), admin); //guarda no mapa
         proximoIdUtilizador++; //avança contador
     }
 
-    //metodos
     
-    //devolve o utilizador autenticado ou lanca excecao
+    //Outros métodos
+    
+    //método get para usar em MenuGestor
+    public Iterable<Descoberta> getDescobertasDaMissao(Missao m) {
+        
+    }
+    
+    //devolve o utilizador autenticado ou lança exceção
     public Autenticavel autenticar(String email, String password) throws SistemaException {
         if (email != null && password != null) {
             for (Utilizador u : utilizadores.values()) {
@@ -59,7 +67,7 @@ public class Sistema implements Serializable {
         throw new SistemaException("Email ou password incorretos.");
     }
 
-    //metodos para procurar por id
+    //métodos para procurar por id
     public Habitante procurarHabitante(int id) throws NaoEncontradoException {
         Utilizador u = utilizadores.get(id);
         if (u instanceof Habitante h) { //instanceof distingue habitante de gestor/admin
@@ -92,7 +100,7 @@ public class Sistema implements Serializable {
         return m;
     }
 
-    //um gestor só pode mexer nas missoes que ele supervisiona
+    //um gestor só pode mexer nas missões que ele supervisiona
     public Missao procurarMissaoGestor(int id, Gestor gestor) throws NaoEncontradoException {
         Missao m = procurarMissao(id);
         if (!gestor.equals(m.getGestorResponsavel())) {
@@ -101,14 +109,14 @@ public class Sistema implements Serializable {
         return m;
     }
 
-    //metodos de registo utlizadores
-    /*public void registarAdministrador(String nome, String email, String password) throws SistemaException {
+    //métodos de registo utilizadores
+    public void registarAdministrador(String nome, String email, String password) throws SistemaException {
         verificarEmailDuplicado(email);
 
         Administrador admin = new Administrador(proximoIdUtilizador, nome, email, password);
         utilizadores.put(admin.getId(), admin);
         proximoIdUtilizador++;
-    }verificar*/
+    } //verificar
 
     public Gestor registarGestor(String nome, String email, String password, Colonia colonia) throws SistemaException {
         verificarEmailDuplicado(email);
@@ -152,12 +160,14 @@ public class Sistema implements Serializable {
 
     //Edita o nome e email, 
     public void atualizarHabitante(Habitante h, String nome, String email) throws SistemaException {
+        if(h == null)
+            throw new SistemaException("Habitante inválido.");
         verificarEmailDuplicado(email);
         h.setEmail(email);
         h.setNome(nome);
-    }//verificar
+    }//verificar !!!!!!!!!!!!!!
 
-    //nao se remove um habitante com descobertas ou com missões
+    //não se remove um habitante com descobertas ou com missões
     public void removerHabitante(Habitante h) throws SistemaException {
         if (!h.getDescobertas().isEmpty()) {
             throw new OperacaoNaoPermitidaException("O habitante tem descobertas registadas, logo não pode ser removido.");
@@ -173,7 +183,7 @@ public class Sistema implements Serializable {
         utilizadores.remove(h.getId());
     }
 
-    //nao se remove um gestor que supervisiona missoes
+    //não se remove um gestor que supervisiona missões
     public void removerGestor(Gestor g) throws SistemaException {
         if (g.getNumMissoesSupervisionadas() > 0) {
             throw new OperacaoNaoPermitidaException("O gestor supervisiona missões, logo não pode ser removido.");
@@ -185,10 +195,8 @@ public class Sistema implements Serializable {
         utilizadores.remove(g.getId());
     }
     
-    //colonias
+    //colónias
     public Colonia registarColonia(String nome, String planeta) throws SistemaException {
-        //temos de ver se queremos criar um metod auxiliar do tipo verificarColoniaDuplicada
-        //como fizemos no email ou deixamos esta verificacao que repete pelo menos 2 vezes em metodos diferentes
         for (Colonia c : colonias.values()) {
             if (c.getNomeColonia().equalsIgnoreCase(nome) && c.getPlaneta().equalsIgnoreCase(planeta)) {
                 throw new DuplicadoException("Já existe uma colonia com este nome neste planeta");
@@ -209,9 +217,9 @@ public class Sistema implements Serializable {
         }
         c.setNomeColonia(nome);
         c.setPlaneta(planeta);
-    }//verificar
+    }//verificar !!!!!!!!!!!!!!!!!!
 
-    //só se remove colonia vazia
+    //só se remove colónia vazia
     public void removerColonia(Colonia c) throws SistemaException {
         if (!c.getListaHabitantes().isEmpty()) {
             throw new OperacaoNaoPermitidaException("A colónia tem habitantes, logo não pode ser removida.");
@@ -228,7 +236,7 @@ public class Sistema implements Serializable {
         colonias.remove(c.getIdColonia());
     }
 
-    //colonia de um gestor é aquela onde ele consta na lista de gestores
+    //colónia de um gestor é aquela onde ele consta na lista de gestores
     public Colonia getColoniaGestor(Gestor g) throws SistemaException {
         for (Colonia c : colonias.values()) {
             if (c.getListaGestores().contains(g)) {
@@ -238,7 +246,7 @@ public class Sistema implements Serializable {
         throw new SistemaException("O gestor não está associado a nenhuma colónia");
     }
 
-    //missao
+    //missão
     public Missao registarMissao(String designacao, String objetivo, Gestor gestor) throws SistemaException {
         Colonia colonia = getColoniaGestor(gestor);
         for (Missao m : colonia.getListaMissoes()) {
@@ -304,20 +312,18 @@ public class Sistema implements Serializable {
 
     //passar de EM_CURSO para CONCLUIDA
     public void concluirMissao(Missao m) throws SistemaException {
+        if (m == null)
+            throw new SistemaException("Missão inválida.");
         if (m.getEstadoMissao() != Estado.EM_CURSO) {
             throw new OperacaoNaoPermitidaException("Só é possível concluir missões em curso.");
         }
         Colonia colonia = getColoniaGestor(m.getGestorResponsavel());   // valida antes de alterar
 
         m.setEstadoMissao(Estado.CONCLUIDA);
-        colonia.setMissoesConcluidas(colonia.getMissoesConcluidas() + 1);
-        for (Habitante h : m.getEquipaParticipantes()) {
-            h.setMissoesRealizadas(h.getMissoesRealizadas() + 1);
-        }
-    } //verificar
+    } //verificar !!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
     //descobertas
-    public void registarDescoberta(Missao missao, Habitante responsavel, String tipo, String descricao, LocalDate data) throws SistemaException {
+    public Descoberta registarDescoberta(Missao missao, Habitante responsavel, String tipo, String descricao, LocalDate data) throws SistemaException {
         if (data == null) {
             throw new SistemaException("A data da descoberta é obrigatória.");
         }
@@ -332,16 +338,36 @@ public class Sistema implements Serializable {
         descobertas.put(descoberta.getIdDesc(), descoberta);
         proximoIdDescoberta++;
         responsavel.registarDescoberta(descoberta);
-        responsavel.setDescobertasRegistadas(responsavel.getDescobertasRegistadas() + 1);
-    }//verificar
+        return descoberta;
+    }//verificar !!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
-    //verificar
+    //verificar !!!!!!!!!!!!!!!!!!!!!!!
+    
+    //getters das listas 
+    //temos gets aqui porque estão a retornar coleções globais do sistema que só existem dentro da classe Sistema
+    //getHabitantes() e getGestores() são usados diretamente em MenuAdministrador quando listamos e removemos
+    public List<Habitante> getHabitantes() {
+        List<Habitante> lista = new ArrayList<>();
+        for (Utilizador u : utilizadores.values()) {
+            if (u instanceof Habitante h) 
+                lista.add(h);
+        }
+        return lista;
+    }
 
-    //getters das listas - verificar
+    public List<Gestor> getGestores() {
+        List<Gestor> lista = new ArrayList<>();
+        for (Utilizador u : utilizadores.values()) {
+            if (u instanceof Gestor g) 
+                lista.add(g);
+        }
+        return lista;
+    }
+    
     public List<Utilizador> getUtilizadores() {
         return new ArrayList<>(utilizadores.values());
     }
-
+    
     public List<Colonia> getColonias() {
         return new ArrayList<>(colonias.values());
     }
@@ -354,7 +380,7 @@ public class Sistema implements Serializable {
         return new ArrayList<>(descobertas.values());
     }
 
-    //metodos para os ficheiros - persistencia
+    //métodos para os ficheiros - persistência
     public void guardar(String ficheiro) throws IOException {
         try (ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream(ficheiro))) {
             out.writeObject(this);
@@ -367,7 +393,7 @@ public class Sistema implements Serializable {
         }
     }   
 
-    //metodos auxuliares privados
+    //métodos auxiliares privados
     private void verificarColonia(Colonia colonia) throws SistemaException {
         if (colonia == null || !colonias.containsKey(colonia.getIdColonia())) {
             throw new SistemaException("Tem de escolher uma colonia para o habitante");
@@ -378,6 +404,17 @@ public class Sistema implements Serializable {
         for (Utilizador u : utilizadores.values()) {
             if (u.getEmail().equalsIgnoreCase(email)) {
                 throw new DuplicadoException("Já existe um utilizador registado com esse email.");
+            }
+        }
+    }
+    
+    private void verificarColoniaDuplicada(String nome, String planeta, Colonia ignorar) throws DuplicadoException {
+        if (nome == null || planeta == null) 
+            return;
+        for (Colonia c : colonias.values()) {
+            if (!c.equals(ignorar) && c.getNomeColonia().equalsIgnoreCase(nome.trim())
+                && c.getPlaneta().equalsIgnoreCase(planeta.trim())) {
+                throw new DuplicadoException("Já existe uma colónia com este nome neste planeta.");
             }
         }
     }

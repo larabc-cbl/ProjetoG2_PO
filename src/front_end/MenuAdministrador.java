@@ -11,8 +11,8 @@ import back_end.SistemaException;
 import java.util.List;
 
 /*
-gere habitantes, gestores e colonias e monitoriza o sistema
-nao tem regras, manda tudo para o sistema
+gere habitantes, gestores e colónias e monitoriza o sistema
+não tem regras, manda tudo para o sistema
 */
 
 public class MenuAdministrador {
@@ -124,7 +124,7 @@ public class MenuAdministrador {
         } while (opcao != opcoesColonias.length);
     }
 
-    //devolve false caso nao haja nada para listar
+    //devolve false caso não haja nada para listar
     private boolean listarHabitantes() {
         List<Habitante> habitantes = sistema.getHabitantes();
         if (habitantes.isEmpty()) {
@@ -166,7 +166,7 @@ public class MenuAdministrador {
 
         try {
             Habitante h;
-            if (tipo == 1) { //cada tipo pede o seu dado especifico
+            if (tipo == 1) { //cada tipo pede o seu dado específico
                 String area = consola.lerString("Área científica: ");
                 h = sistema.registarCientista(nome, email, password, area, colonia);
             } else if (tipo == 2) {

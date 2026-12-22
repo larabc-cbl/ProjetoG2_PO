@@ -16,7 +16,7 @@ public class Consola {
         System.err.println(mensagem); //aparece em vermelho
     }
 
-    //escreve mensagem na consola e depois le o que a pessoa escreveu
+    //escreve mensagem na consola e depois lê o que a pessoa escreveu
     public String lerString(String mensagem) {
         escrever(mensagem);
         return scanner.nextLine();
@@ -31,18 +31,18 @@ public class Consola {
             texto = scanner.nextLine(); //vou ler na consola um texto
 
             try { //tenta
-                numero = Integer.valueOf(texto); //metodo valueOf - recebe string e transforma em inteiro
+                numero = Integer.valueOf(texto); //método valueOf - recebe string e transforma em inteiro
             } catch (NumberFormatException e) { //tratamento do erro, se o erro for deste tipo faz....
-                escreverErro(texto + " não é um número inteiro válido."); //...chamar a funcao e passar esta mensagem
+                escreverErro(texto + " não é um número inteiro válido."); //...chamar a função e passar esta mensagem
             }
 
-        } while (numero == null); //ate o valor seja valido
+        } while (numero == null); //até o valor seja válido
 
         return numero;
     }
 
-    //serva para fazer os menus
-    public int lerInteiro(String[] opcoes) { //recebe array com texto e imprimi-lo
+    //serve para fazer os menus
+    public int lerInteiro(String[] opcoes) { //recebe array com texto e imprime-lo
         Integer numero = null;
         String texto = "";
 
@@ -87,7 +87,7 @@ public class Consola {
         return numero;
     }
     
-    public LocalDate lerData(String mensagem){ //le data no formato aaaa-mm-dd
+    public LocalDate lerData(String mensagem){ //lê data no formato aaaa-mm-dd
         LocalDate data = null;
         
         do{

@@ -6,7 +6,7 @@ import java.util.Objects;
 /*
 classe abstrata de todos os utilizadores(admin, gestor, habitante)
 guarda o que lhes é comum (herança)
-abstrata pq nuca se cria um utilizador generico
+abstrata porque nuca se cria um utilizador genérico
 implementa Seriazable para poder ser gravada em ficheiros
 */
 
@@ -20,7 +20,7 @@ public abstract class Utilizador implements Autenticavel, Serializable {
     // Método construtor
     public Utilizador(int id, String nome, String email, String password) throws SistemaException {
         this.id = id;
-        setNome(nome);  //usa setters para reaproveitar as validacooes
+        setNome(nome);  //usa setters para reaproveitar as validações
         setEmail(email);
         setPassword(password);
     }
@@ -39,7 +39,7 @@ public abstract class Utilizador implements Autenticavel, Serializable {
         return email;
     }
 
-    //sao final pq sao chamados pelo contrutor, por isso nenhum descendente os pode alterar
+    //são final pq são chamados pelo contrutor, por isso nenhum descendente os pode alterar
     public final void setNome(String nome) throws SistemaException {
         if (nome == null || nome.isBlank()) {
             throw new SistemaException("O nome é obrigatório!\n");
@@ -60,16 +60,17 @@ public abstract class Utilizador implements Autenticavel, Serializable {
         }
         this.password = password;
     }
-
+    
+    
     // Outros métodos
     
-    //verifica se a password inserida esta correta
+    //verifica se a password inserida está correta
     @Override
     public boolean autenticar(String password) {
         return this.password.equals(password);
     }
     
-    //dois utilizadores sao iguais se tiverem o msm id
+    //dois utilizadores são iguais se tiverem o mesmo id
     @Override
     public boolean equals(Object o) {
         if (this == o) 

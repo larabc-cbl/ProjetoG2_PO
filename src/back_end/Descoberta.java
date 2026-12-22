@@ -6,7 +6,7 @@ import java.util.Objects;
 
 /*
 descoberta feita durante uma missão por um habitante
-liga a missão e o habitante responsavel (associacao entre objetos)
+liga a missão e o habitante responsável (associacao entre objetos)
 */
 
 public class Descoberta implements Serializable {
