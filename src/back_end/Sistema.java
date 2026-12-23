@@ -184,7 +184,8 @@ public class Sistema implements Serializable {
         utilizadores.remove(g.getId());
     }
     
-    //colónias
+    //Colónias
+    
     public Colonia registarColonia(String nome, String planeta) throws SistemaException {
         verificarColoniaDuplicada(nome, planeta, null);
         Colonia colonia = new Colonia(proximoIdColonia, nome, planeta);
@@ -229,7 +230,8 @@ public class Sistema implements Serializable {
         throw new SistemaException("O gestor não está associado a nenhuma colónia");
     }
 
-    //missão
+    //Missão
+    
     public Missao registarMissao(String designacao, String objetivo, Gestor gestor) throws SistemaException {
         Colonia colonia = getColoniaGestor(gestor);
         for (Missao m : colonia.getListaMissoes()) {
@@ -304,7 +306,8 @@ public class Sistema implements Serializable {
         m.setEstadoMissao(Estado.CONCLUIDA);
     }
 
-    //descobertas
+    //Descobertas
+    
     public Descoberta registarDescoberta(Missao missao, Habitante responsavel, String tipo, String descricao, LocalDate data) throws SistemaException {
         if (data == null) {
             throw new SistemaException("A data da descoberta é obrigatória.");
@@ -374,7 +377,8 @@ public class Sistema implements Serializable {
         return lista;
     }
     
-    //métodos para os ficheiros - persistência
+    //Métodos para os ficheiros - persistência
+    
     public void guardar(String ficheiro) throws IOException {
         try (ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream(ficheiro))) {
             out.writeObject(this);
@@ -387,7 +391,7 @@ public class Sistema implements Serializable {
         }
     }   
 
-    //métodos auxiliares privados
+    //Métodos auxiliares privados
     private void verificarColonia(Colonia colonia) throws SistemaException {
         if (colonia == null || !colonias.containsKey(colonia.getIdColonia())) {
             throw new SistemaException("Tem de escolher uma colonia válida.");
@@ -408,8 +412,7 @@ public class Sistema implements Serializable {
         if (nome == null || planeta == null) 
             return;
         for (Colonia c : colonias.values()) {
-            if (!c.equals(ignorar) && c.getNomeColonia().equalsIgnoreCase(nome.trim())
-                && c.getPlaneta().equalsIgnoreCase(planeta.trim())) {
+            if (c.getNomeColonia().equalsIgnoreCase(nome) && c.getPlaneta().equalsIgnoreCase(planeta)) {
                 throw new DuplicadoException("Já existe uma colónia com este nome neste planeta.");
             }
         }

@@ -4,6 +4,9 @@ import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.Scanner;
 
+//Única classe que lê do teclado e escreve no ecrã. Os menus pedem-lhe tudo, por isso, se a interface mudar,
+//só esta classe muda. Os métodos de leitura repetem a pergunta até o valor ser válido.
+
 public class Consola {
 
     private final Scanner scanner = new Scanner(System.in);
@@ -42,6 +45,7 @@ public class Consola {
     }
 
     //serve para fazer os menus
+    //escreve as opções numeradas a partir de 1 e só devolve um número entre 1 e o número de opções.
     public int lerInteiro(String[] opcoes) { //recebe array com texto e imprime-lo
         Integer numero = null;
         String texto = "";
@@ -68,7 +72,8 @@ public class Consola {
 
         return numero;
     }
-
+    
+    // Pede um número decimal.
     public double lerDecimal(String mensagem) { //ler decimal
         Double numero = null;
         String texto;
@@ -87,7 +92,8 @@ public class Consola {
         return numero;
     }
     
-    public LocalDate lerData(String mensagem){ //lê data no formato aaaa-mm-dd
+    //lê data no formato aaaa-mm-dd e repete até que o utilizador insera o formato correto
+    public LocalDate lerData(String mensagem){ 
         LocalDate data = null;
         
         do{

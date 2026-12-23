@@ -100,6 +100,8 @@ public class Missao implements Serializable {
                 idMissao, designacao, estadoMissao, gestorResponsavel.getNome(), equipaParticipante.size(), objetivo);
     }
     
+    //Se dois objetos são iguais segundo o equals, têm de ter o mesmo hasCode. se isso falhar, um HashMap pode não encontrar o objeto mesmo que ele exista 
+    //usa o idMissao (imutável)
     @Override
     public boolean equals(Object o) {
         if (this == o) 

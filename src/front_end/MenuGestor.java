@@ -22,13 +22,15 @@ public class MenuGestor {
     private final Sistema sistema;
     private final Consola consola;
     private final Gestor gestor;
-
+    
+    //Método construtor
     public MenuGestor(Sistema sistema, Consola consola, Gestor gestor) {
         this.sistema = sistema;
         this.consola = consola;
         this.gestor = gestor;
     }
-
+    
+    //Menu principal
     public void executar() {
         String opcoesGestor[] = {
             "Criar e gerir missões (adicionar / remover participantes)",
@@ -55,7 +57,8 @@ public class MenuGestor {
             }
         } while (opcao != opcoesGestor.length);
     }
-
+    
+    //Submenu
     private void gerirMissoes() {
         String[] opcoesMissoes = {
             "Criar missão",
@@ -90,8 +93,10 @@ public class MenuGestor {
             }
         } while (opcao != opcoesMissoes.length);
     }
-
+    
+    //regista uma nova missão associada ao gestor atual
     private void criarMissao() {
+        //pede os dados básicos sobre a missão
         String designacao = consola.lerString("Designação da missão: ");
         String objetivo = consola.lerString("Objetivo: ");
 
@@ -103,8 +108,11 @@ public class MenuGestor {
         }
     }
     
+    //método auxiliar: lista as missões do gestor e devolve a escolhida. Devolve null se não há missões, se cancelar (0) ou se o id for inválido.
+    //lista as missões do gestor
     private Missao escolherMissaoGestor() {
         List<Missao> missoes = gestor.getMissoesSupervisionadas();
+        //evita pedir id quando não há missões
         if (missoes.isEmpty()) {
             consola.escrever("Ainda não supervisiona nenhuma missão.");
             return null;
@@ -124,13 +132,14 @@ public class MenuGestor {
         }
     }
 
+    //adiciona um habitante da colónia do gestor à equipa da missão escolhida
     private void adicionarParticipante() {
         Missao m = escolherMissaoGestor();
         if(m == null)
             return;
         
         try{
-            Colonia colonia = sistema.getColoniaGestor(gestor);
+            Colonia colonia = sistema.getColoniaGestor(gestor); //descobre a colónia do gestor
             consola.escrever("\nHabitantes da colónia: ");
             for(Habitante h : colonia.getListaHabitantes()){
                 consola.escrever(" " + h);
@@ -140,13 +149,14 @@ public class MenuGestor {
                 return;
             
             Habitante h = sistema.procurarHabitante(id);
-            sistema.adicionarParticipante(m, h);
+            sistema.adicionarParticipante(m, h); //regras de estado/duplicado ficam no Sistema
             consola.escrever("Participante adicionado.");
         } catch (SistemaException e){
             consola.escreverErro("Erro: " + e.getMessage());
         }
     }
-
+    
+    //remove um participante da equipa da missão
     private void removerParticipante() {
         Missao m = escolherMissaoGestor();
         if(m == null)
@@ -168,7 +178,8 @@ public class MenuGestor {
             consola.escreverErro("Erro: " + e.getMessage());
         }
     }
-
+    
+    //transita a missão para EM_CURSO se cumprir as validações do Sistema
     private void iniciarMissao() {
         Missao m = escolherMissaoGestor();
         if(m == null)
@@ -181,7 +192,8 @@ public class MenuGestor {
             consola.escreverErro("Erro: " + e.getMessage());
         }
     }
-
+    
+    //transita a missão para CONCLUIDA se cumprir as validações do Sistema
     private void concluirMissao() {
         Missao m = escolherMissaoGestor();
         if(m == null)
@@ -194,7 +206,8 @@ public class MenuGestor {
             consola.escreverErro("Erro: " + e.getMessage());
         }
     }
-
+    
+    //regista uma descoberta atribuída a um habitante da equipa da missão
     private void registarDescobertas() {
         Missao m = escolherMissaoGestor();
         if(m == null)
@@ -221,7 +234,8 @@ public class MenuGestor {
             consola.escreverErro("Erro: " + e.getMessage());
         }
     }
-
+    
+    //lista missões com contagem de descobertas e permite consultar equipa e descobertas de uma missão.
     private void acompanharMissoes() {
         List<Missao> missoes = gestor.getMissoesSupervisionadas();
         if (missoes.isEmpty()) {

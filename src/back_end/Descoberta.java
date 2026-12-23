@@ -80,6 +80,9 @@ public class Descoberta implements Serializable {
                 idDesc, data, tipo, missaoAssociada.getDesignacao(), habResponsavel.getNome(), descricao);
     }
     
+    
+    //Se dois objetos são iguais segundo o equals, têm de ter o mesmo hasCode. se isso falhar, um HashMap pode não encontrar o objeto mesmo que ele exista 
+    //usa o idDesc (imutável), alinhada com equals e com o mapa de descobertas do Sistema
     @Override
     public boolean equals(Object o) {
         if (this == o) 
@@ -88,7 +91,7 @@ public class Descoberta implements Serializable {
             return false;
         return idDesc == outra.idDesc;
     }
-
+    
     @Override
     public int hashCode() {
         return Objects.hash(idDesc);

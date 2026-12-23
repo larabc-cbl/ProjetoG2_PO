@@ -19,16 +19,21 @@ public class Aplicacao {
     private static final String FICHEIRO_DADOS = "sistema_colonias.dat";
     private final Sistema sistema;
     private final Consola consola;
-
+    
+    //Método construtor
+    //Cria a Consola e carrega o Sistema
     public Aplicacao() {
         this.consola = new Consola();
         this.sistema = carregarSistemaInicial();
     }
-
+    
+    //Main
     public static void main(String[] args) {
         new Aplicacao().iniciar();
     }
-
+    
+    //Tenta ler o Sistema do ficheiro. 
+    //Se não existir (ou falhar a leitura), cria um Sistema novo com o administrador inicial.
     private Sistema carregarSistemaInicial() {
         try {
             return Sistema.carregar(FICHEIRO_DADOS);
@@ -42,7 +47,9 @@ public class Aplicacao {
             }
         }
     }
-
+    
+    //Menu principal. Serve para autenticar ou guardar e sair. 
+    //Repete até o utilizador escolher a última opção.
     public void iniciar() {
         String opcoesMenu[] = {
             "Autenticar utilizador",
@@ -66,6 +73,7 @@ public class Aplicacao {
     }
 
     private void autenticarUtilizador() {
+        //Pede email e password ao Sistema
         String email = consola.lerString("Email: ");
         String password = consola.lerString("Password: ");
 
@@ -81,7 +89,7 @@ public class Aplicacao {
             } else if (autenticado instanceof Habitante habitante) {
                 new MenuHabitante(sistema, consola, habitante).executar();
             }
-        } catch (SistemaException e) {
+        } catch (SistemaException e) { //Se falhar, mostra a mensagem de erro
             consola.escrever("Falha na autenticação: " + e.getMessage());
         }
     }

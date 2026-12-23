@@ -121,8 +121,8 @@ public class Colonia implements Serializable {
        return new ArrayList<>(listaHabitantes);
     }
     
-    
-    //igualdade só pelo id
+    //Se dois objetos são iguais segundo o equals, têm de ter o mesmo hasCode. se isso falhar, um HashMap pode não encontrar o objeto mesmo que ele exista 
+    //compara só o idColonia
     @Override
     public boolean equals(Object o) {
         if (this == o) 
@@ -131,7 +131,8 @@ public class Colonia implements Serializable {
             return false;
         return idColonia == outra.idColonia;
     }
-
+    
+    //junta nomeColonia e planeta ao idColonia do método equals
     @Override
     public int hashCode() {
         return Objects.hash(idColonia, nomeColonia.toLowerCase(), planeta.toLowerCase());

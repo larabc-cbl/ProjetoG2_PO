@@ -11,8 +11,8 @@ import back_end.SistemaException;
 import java.util.List;
 
 /*
-gere habitantes, gestores e colónias e monitoriza o sistema
-não tem regras, manda tudo para o sistema
+Gere habitantes, gestores e colónias e monitoriza o sistema
+Só pergunta dados e mostra resultados. As regras estão todas no sistema
 */
 
 public class MenuAdministrador {
@@ -20,13 +20,15 @@ public class MenuAdministrador {
     private final Sistema sistema;
     private final Consola consola;
     private final Administrador admin;
-
+    
+    //Método construtor
     public MenuAdministrador(Sistema sistema, Consola consola, Administrador admin) {
         this.sistema = sistema;
         this.consola = consola;
         this.admin = admin;
     }
-
+    
+    //Menu principal
     public void executar() {
         String opcoesAdministrador[] = {
             "Adicionar / Remover habitantes e gestores",
@@ -51,9 +53,10 @@ public class MenuAdministrador {
                     monitorizarMissoes();
                     break;
             }
-        } while (opcao != opcoesAdministrador.length);
+        } while (opcao != opcoesAdministrador.length); //Repete até escolher "Terminar sessão" (a última opção)
     }
-
+    
+    //Submenu
     private void gerirHabGest() {
         String[] opcoesHabGest = {
             "Listar habitantes",
@@ -92,7 +95,8 @@ public class MenuAdministrador {
             }
         } while (opcao != opcoesHabGest.length);
     }
-
+    
+    //Submenu
     private void gerirColonias() {
         String[] opcoesColonias = {
             "Listar colónias",
@@ -123,8 +127,9 @@ public class MenuAdministrador {
             }
         } while (opcao != opcoesColonias.length);
     }
-
-    //devolve false caso não haja nada para listar
+    
+    //escreve todos os habitantes
+    //devolve false se não houver nenhum
     private boolean listarHabitantes() {
         List<Habitante> habitantes = sistema.getHabitantes();
         if (habitantes.isEmpty()) {
@@ -137,19 +142,22 @@ public class MenuAdministrador {
         }
         return true;
     }
-
+    
+    //cria um Habitante numa colónia existente
     private void adicionarHabitante() {
-        if (sistema.getColonias().isEmpty()) {
+        if (sistema.getColonias().isEmpty()) { //verifica se existe alguma colónia primeiro
             consola.escrever("É preciso criar uma colónia primeiro.");
             return;
         }
-
+        
+        //mostra opções
+        //se o id for inválido, o procurarColonia trata
         listarColonia();
         int idColonia = consola.lerInteiro("Id da colónia do novo habitante (0 para cancelar): ");
         if (idColonia == 0) {
             return;
         }
-
+        
         Colonia colonia;
         try {
             colonia = sistema.procurarColonia(idColonia);
@@ -157,7 +165,8 @@ public class MenuAdministrador {
             consola.escreverErro("Erro: " + e.getMessage());
             return;
         }
-
+        
+        //escolhe o tipo de habitante dentro da colónia
         consola.escrever("Tipo de Habitante: ");
         int tipo = consola.lerInteiro(new String[]{"Cientista", "Engenheiro", "Explorador"});
 
@@ -167,7 +176,7 @@ public class MenuAdministrador {
 
         try {
             Habitante h;
-            if (tipo == 1) { //cada tipo pede o seu dado específico
+            if (tipo == 1) { //cada subaclasse pede o seu dado específico(área científica ou especialidade)
                 String area = consola.lerString("Área científica: ");
                 h = sistema.registarCientista(nome, email, password, area, colonia);
             } else if (tipo == 2) {
@@ -181,8 +190,10 @@ public class MenuAdministrador {
             consola.escreverErro("Erro: " + e.getMessage());
         }
     }
-
+    
+    //remove Habitante se não tiver missões nemd escobertas associadas
     private void removerHabitante() {
+        //garante que há habitantes listadas antes de ler o id
         if(!listarHabitantes())
                 return;
         
@@ -201,7 +212,9 @@ public class MenuAdministrador {
             consola.escreverErro("Erro: " + e.getMessage());
         }
     }
-
+    
+    //escreve todos os gestores
+    //devolve false se não houver nenhum
     private boolean listarGestores() {
         List<Gestor> gestores = sistema.getGestores();
         if (gestores.isEmpty()) {
@@ -215,20 +228,24 @@ public class MenuAdministrador {
         return true;
     }
     
+    //cria e associa um gestor a uma colónia
     private void adicionarGestor() {
         if (sistema.getColonias().isEmpty()) {
             consola.escrever("É preciso criar uma colónia primeiro.");
             return;
         }
 
+        //garante que há colónias listadas antes de ler o id
         if(!listarColonia())
             return;
         
+        //escolhe a colónia pelo id
         int idColonia = consola.lerInteiro("Id da colónia do novo gestor (0 para cancelar): ");
         if (idColonia == 0) {
             return;
         }
 
+        //se o id for inválido, o procurarColonia trata
         Colonia colonia;
         try {
             colonia = sistema.procurarColonia(idColonia);
@@ -236,11 +253,13 @@ public class MenuAdministrador {
             consola.escreverErro("Erro: " + e.getMessage());
             return;
         }
-
+           
+        //pede nome, email e password
         String nome = consola.lerString("Nome: ");
         String email = consola.lerString("Email: ");
         String password = consola.lerString("Password (min 4 caracteres): ");
-
+        
+        //regista o gestor com essa informação, asociando-o a uma colónia
         try {
             sistema.registarGestor(nome, email, password, colonia);
             consola.escrever("Gestor registado.");
@@ -248,7 +267,8 @@ public class MenuAdministrador {
             consola.escreverErro("Erro: " + e.getMessage());
         }
     }
-
+    
+    //remove gestor apenas se não supervisionar missões
     private void removerGestor() {
         if(!listarGestores())
             return;
@@ -268,7 +288,9 @@ public class MenuAdministrador {
             consola.escreverErro("Erro: " + e.getMessage());
         }
     }
-
+    
+    //escreve todas as colónias
+    //devolve false se não houver nenhuma
     private boolean listarColonia() {
         List<Colonia> colonias = sistema.getColonias();
         if (colonias.isEmpty()) {
@@ -281,11 +303,14 @@ public class MenuAdministrador {
         }
         return true;
     }
-
+    
+    //regista uma colónia nova
     private void criarColonia() {
+        //pede nome e planeta...
         String nome = consola.lerString("Nome da colónia: ");
         String planeta = consola.lerString("Planeta: ");
-
+        
+        //... e pede ao Sistema para criar, o que impede repetições
         try {
             sistema.registarColonia(nome, planeta);
             consola.escrever("Colónia criada.");
@@ -293,7 +318,8 @@ public class MenuAdministrador {
             consola.escreverErro("Erro: " + e.getMessage());
         }
     }
-
+    
+    //atualiza nome e planeta de uma colónia existente
     private void editarColonia() {
         if(!listarColonia())
             return;
@@ -302,12 +328,12 @@ public class MenuAdministrador {
         if (id == 0) {
             return;
         }
-
+        
         try {
-            Colonia c = sistema.procurarColonia(id);
-            String nome = consola.lerString("Novo nome: ");
+            Colonia c = sistema.procurarColonia(id); //escolhe a colónia
+            String nome = consola.lerString("Novo nome: "); //pede o novo nome e planeta
             String planeta = consola.lerString("Novo planeta: ");
-            sistema.editarColonia(c, nome, planeta);
+            sistema.editarColonia(c, nome, planeta); //revalida duplicados ingorando a própria colónia
             consola.escrever("Colónia atualizada: " + c.getInformacao());
         } catch (NaoEncontradoException e) {
             consola.escreverErro("Id inválido: " + e.getMessage());
@@ -315,7 +341,8 @@ public class MenuAdministrador {
             consola.escreverErro("Erro: " + e.getMessage());
         }
     }
-
+    
+    //remove uma colónia apenas se estiver vazia (sem habitante, gestores ou missões)
     private void removerColonia() {
         if(!listarColonia())
             return;
@@ -324,18 +351,20 @@ public class MenuAdministrador {
         if (id == 0) {
             return;
         }
-
+        
         try {
             Colonia c = sistema.procurarColonia(id);
             sistema.removerColonia(c);
             consola.escrever("Colónia removida.");
+            //escolhe a colónia e pede ao Sistema para remover
         } catch (NaoEncontradoException e) {
             consola.escreverErro("Id inválido: " + e.getMessage());
         } catch (SistemaException e) {
             consola.escreverErro("Erro: " + e.getMessage());
         }
     }
-
+    
+    //serve para mostrar o resumo do sistema (totais), o resumo de cada colónia e a lista de missões com o estado
     private void monitorizarMissoes() {
         consola.escrever("Colónias: " + sistema.getColonias().size());
         consola.escrever("Habitantes: " + sistema.getHabitantes().size());
@@ -358,5 +387,4 @@ public class MenuAdministrador {
             consola.escrever(" " + m.getInformacao());
         }
     }
-   
 }

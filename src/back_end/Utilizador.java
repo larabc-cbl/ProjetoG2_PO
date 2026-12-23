@@ -75,7 +75,9 @@ public abstract class Utilizador implements Autenticavel, Serializable {
         return this.password.equals(password);
     }
     
+    //Se dois objetos são iguais segundo o equals, têm de ter o mesmo hasCode. se isso falhar, um HashMap pode não encontrar o objeto mesmo que ele exista 
     //dois utilizadores são iguais se tiverem o mesmo id
+    //usa o id (imutável), paetilhada por Admin, Gestor e Habitante
     @Override
     public boolean equals(Object o) {
         if (this == o) 

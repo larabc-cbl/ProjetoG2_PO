@@ -16,13 +16,15 @@ public class MenuHabitante {
     private final Sistema sistema;
     private final Consola consola;
     private final Habitante habitante;
-
+    
+    //Método construtor
     public MenuHabitante(Sistema sistema, Consola consola, Habitante habitante) {
         this.sistema = sistema;
         this.consola = consola;
         this.habitante = habitante;
     }
-
+    
+    //Menu principal
     public void executar() {
         String opcoesHabitante[] = {
             "Ver / Editar dados pessoais",
@@ -49,10 +51,12 @@ public class MenuHabitante {
             }
         } while (opcao != opcoesHabitante.length);
     }
-
+    
+    //mostra os dados atuais e, se confirmado, delega a edição e verificação de email ao Sistema
     private void verEditarDados() {
         consola.escrever("\nDados atuais: " + habitante.toString());
         consola.escrever("Deseja editar dados?");
+        //opção de saída se não quiser editar
         if (consola.lerInteiro(new String[]{"Sim", "Não"}) == 2) {
             return;
         }
@@ -61,13 +65,14 @@ public class MenuHabitante {
         String novoEmail = consola.lerString("Novo email: ");
 
         try { 
-            sistema.atualizarHabitante(habitante, novoNome, novoEmail);
+            sistema.atualizarHabitante(habitante, novoNome, novoEmail); //valida duplicados e campos
             consola.escrever("Dados atualizados: " + habitante.toString());
         } catch (SistemaException e) {
             consola.escrever("Erro ao atualizar dados: " + e.getMessage());
         }
     }
-
+    
+    //lista apenas as missões associadas a este habitante
     private void verMissoes() {
         if(habitante.getMissoes().isEmpty()){
             consola.escrever("Ainda não participa em nenhuma missão.");
@@ -78,13 +83,14 @@ public class MenuHabitante {
             consola.escrever(" " + m.getInformacao());
         }
     }
-
+    
+    //apresenta profissão, totais e o detalhe de cada descoberta registada pelo habitante
     private void verEstatisticas() {
         consola.escrever("\nEstatísticas Pessoais");
         consola.escrever("Profissão: " + habitante.getProfissao());
         consola.escrever("Missões Realizadas: " + habitante.getMissoesRealizadas());
         consola.escrever("Descobertas Registadas: " + habitante.getDescobertasRegistadas());
-        for(Descoberta d : habitante.getDescobertas()){
+        for(Descoberta d : habitante.getDescobertas()){ //detalha as descobertas que compõem o total
             consola.escrever(" - " + d.getInformacao());
         }
     }
