@@ -6,7 +6,6 @@ import java.util.List;
 /*
 classe abstrata dos três tipos de habitantes (Cientista, Engenheiro, Explorador)
 as estatísticas (missões realizadas e descobertas) são calculadas a partir das listas
-
 */
 
 public abstract class Habitante extends Utilizador {
@@ -24,6 +23,7 @@ public abstract class Habitante extends Utilizador {
     // Métodos get e set
     
     //missões concluídas em que participou
+    //percorre as missões do habitante e conta só as que estão CONCLUIDA
     public int getMissoesRealizadas() {
         int totalMR = 0; 
         for(Missao m : listaMissoes){
@@ -33,14 +33,17 @@ public abstract class Habitante extends Utilizador {
         return totalMR;
     }
 
+    //o tamanho da lista de descobertas
     public int getDescobertasRegistadas() {
         return listaDescobertas.size();
     }
 
+    //devolve uma cópia da lista (encapsulamento)
     public List<Missao> getMissoes() {
         return new ArrayList<>(listaMissoes);
     }
 
+    ////devolve uma cópia da lista (encapsulamento)
     public List<Descoberta> getDescobertas() {
         return new ArrayList<>(listaDescobertas);
     }
@@ -66,6 +69,9 @@ public abstract class Habitante extends Utilizador {
     //abstrato para cada subclasse implementar e dizer qual é a sua profissão
     public abstract String getProfissao();
 
+    
+    //POLIMORFISMO: aqui chamamos getProfissao() sem saber qual é o tipo; em execução o Java chama a versão
+    //da subclasse certa. Por isso o mesmo código escreve "Cientista", "Engenheiro" ou "Explorador".
     @Override
     public String toString() {
         return super.toString() + String.format(" | Profissão: %s | Missões: %d | Descobertas: %d",

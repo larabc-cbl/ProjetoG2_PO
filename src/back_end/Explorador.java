@@ -11,6 +11,8 @@ public class Explorador extends Habitante {
         super(id, nome, email, password);
     }
 
+    
+    //implementa o método abstrato de Habitante
     @Override
     public String getProfissao() {
         return "Explorador";

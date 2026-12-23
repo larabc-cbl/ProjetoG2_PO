@@ -53,18 +53,21 @@ public class Descoberta implements Serializable {
         return data;
     }
 
+    // Valida que o tipo não é nulo nem vazio
     public final void setTipo(String tipo) throws SistemaException {
         if(tipo == null || tipo.isBlank())
             throw new SistemaException("O tipo de descoberta é obrigatória!\n");
         this.tipo = tipo;
     }
 
+    // Valida que a descrição não é nula nem vazia
     public final void setDescricao(String descricao) throws SistemaException {
         if(descricao == null || descricao.isBlank())
             throw new SistemaException("A descricao é obrigatória!\n");
         this.descricao = descricao;
     }
 
+    // Valida que a data não é nula
     public final void setData(LocalDate data) throws SistemaException {
         if(data == null)
             throw new SistemaException("A data é obrigatória!\n");

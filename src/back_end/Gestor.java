@@ -19,30 +19,29 @@ public class Gestor extends Utilizador {
     }
 
     // Métodos get e set
+    
+    //devolve uma cópia da lista: quem a recebe pode ler mas não consegue alterar a lista original (encapsulamento)
     public List<Missao> getMissoesSupervisionadas() {
         return new ArrayList<>(listaMissoesSupervisionadas);
     }
 
     //devolve o número de missões supervisionadas
+    //quem a recebe pode ler mas não consegue alterar a lista original (encapsulamento)
     public int getNumMissoesSupervisionadas() {
         return listaMissoesSupervisionadas.size();
     }
     
-    /*
-    public boolean supervisionaMissoes(){
-        return !listaMissoesSupervisionadas.isEmpty();
-    }*/
-    
-    
     // Outros métodos
     
     //só o sistema pode alterar a lista
+    //Não adiciona se for null ou se já lá estiver
     void adicionarMissaoSupervisionada(Missao missao) {
         if (missao != null && !listaMissoesSupervisionadas.contains(missao)) {
             listaMissoesSupervisionadas.add(missao);
         }
     }
 
+    //remove a missão da lista.
     public void removerMissaoSupervisionada(Missao missao) {
         listaMissoesSupervisionadas.remove(missao);
     }

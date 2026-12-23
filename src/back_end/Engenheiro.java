@@ -15,11 +15,14 @@ public class Engenheiro extends Habitante {
     }
 
     // Métodos get e set
+    
+    //devolve a especialidade técnica
     public String getEspecialidadeTecnica() {
         return especialidadeTecnica;
     }
 
     //final pq é chamado pelo construtor
+    //valida que não é nula nem vazia
     public final void setEspecialidadeTecnica(String especialidadeTecnica) throws SistemaException{
         if (especialidadeTecnica == null || especialidadeTecnica.isBlank()) {
             throw new SistemaException("A especialidade técnica é obrigatória.");
@@ -27,6 +30,8 @@ public class Engenheiro extends Habitante {
         this.especialidadeTecnica = especialidadeTecnica;
     }
 
+    
+    //implementa o método abstrato de Habitante
     @Override
     public String getProfissao() {
         return "Engenheiro";

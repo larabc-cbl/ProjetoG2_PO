@@ -17,7 +17,6 @@ public class Colonia implements Serializable {
     private final int idColonia;
     private String nomeColonia;
     private String planeta;
-    private int missoesConcluidas;
     private final List<Habitante> listaHabitantes;
     private final List<Gestor> listaGestores;
     private final List<Missao> listaMissoes;
@@ -26,7 +25,6 @@ public class Colonia implements Serializable {
         this.idColonia = idColonia;
         setNomeColonia(nomeColonia);
         setPlaneta(planeta);
-        this.missoesConcluidas = 0;
         this.listaHabitantes = new ArrayList<>();
         this.listaGestores = new ArrayList<>();
         this.listaMissoes = new ArrayList<>();
@@ -45,6 +43,8 @@ public class Colonia implements Serializable {
         return planeta;
     }
 
+    
+    //percorre as missões da colónia e conta as que estão CONCLUIDA
     public int getMissoesConcluidas() {
         int totalMC = 0;
         for(Missao m : listaMissoes){
@@ -54,6 +54,8 @@ public class Colonia implements Serializable {
         return totalMC;
     }
 
+    
+    //valida que o nome não é nulo nem vazio. É final porque o construtor a chama
     public final void setNomeColonia(String nomeColonia) throws SistemaException{
         if(nomeColonia == null || nomeColonia.isBlank()){
             throw new SistemaException("O nome da colónia é obrigatório.");
@@ -61,6 +63,7 @@ public class Colonia implements Serializable {
         this.nomeColonia = nomeColonia;
     }
     
+    //valida que o planeta não é nulo nem vazio. É final porque o construtor a chama
     public final void setPlaneta(String planeta) throws SistemaException{
         if(planeta == null || planeta.isBlank()){
             throw new SistemaException("O planeta é obrigatório.");
@@ -68,29 +71,32 @@ public class Colonia implements Serializable {
         this.planeta = planeta;
     }
 
-    public void setMissoesConcluidas(int missoesConcluidas) {
-        this.missoesConcluidas = missoesConcluidas;
-    }
-
     // Outros métodos - só void pq só o Sistema os chama
+    
+    //não adiciona null nem repetidos
     void adicionarHabitante(Habitante h) { 
         if(h != null && !listaHabitantes.contains(h))
             listaHabitantes.add(h);
     }
     
+    //tira o habitante da lista da colónia
     void removerHabitante(Habitante h){
         listaHabitantes.remove(h);
     }
     
+    //tira o gestor da lista da colónia
     void removerGestor(Gestor g){
         listaGestores.remove(g);
     }
     
-     void adicionarGestor(Gestor g) {
+    //Junta um gestor à colónia (sem repetidos)
+    void adicionarGestor(Gestor g) {
         if(g != null && !listaGestores.contains(g))
             listaGestores.add(g);
     }
     
+    
+    //junta uma missão à colónia (sem repetidas)
     void adicionarMissao(Missao m){
         if(m != null && !listaMissoes.contains(m))
             listaMissoes.add(m);
@@ -105,10 +111,12 @@ public class Colonia implements Serializable {
         return new ArrayList<>(listaGestores);
     }
 
+    //Devolve uma cópia da lista de missões
     public List<Missao> getListaMissoes() {
         return new ArrayList<>(listaMissoes);
     }
     
+    //Devolve uma cópia da lista de habitantes
     public List<Habitante> getListaHabitantes() {
        return new ArrayList<>(listaHabitantes);
     }

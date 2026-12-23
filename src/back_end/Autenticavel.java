@@ -1,6 +1,7 @@
 package back_end;
 
 /*
+Uma interface só diz o que tem de existir (métodos sem código); cada classe decide como o faz.
 define o "contrato" de quem se pode autenticar no sistema
 quem a implementa, neste caso o utilizador, é obrigado a ter os metodos aqui declarados
 permite ao Sistema.autenticar() trabalhar com qualquer tipo de utilizador

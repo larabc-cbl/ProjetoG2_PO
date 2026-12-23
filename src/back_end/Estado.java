@@ -3,6 +3,7 @@ package back_end;
 /*
 estados possíveis de uma missão
 ao usarmos enum garantimos que só existem os estados declarados
+Enum:lista fechada de valores
 */
 public enum Estado {
     PLANEADA("Planeada"),

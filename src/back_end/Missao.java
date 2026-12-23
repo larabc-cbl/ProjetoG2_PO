@@ -52,10 +52,12 @@ public class Missao implements Serializable {
         return estadoMissao;
     }
 
+    //devolve uma cópia da equipa (encapsulamento)
     public List<Habitante> getEquipaParticipantes() {
         return new ArrayList<>(equipaParticipante);
     }
 
+    // Valida que a designação não é nula nem vazia. É final porque o construtor a chama.
     public final void setDesignacao(String designacao) throws SistemaException {
         if(designacao == null || designacao.isBlank()){
             throw new SistemaException("A designacao da missão é obrigatória.");
@@ -63,6 +65,7 @@ public class Missao implements Serializable {
         this.designacao = designacao;
     }
 
+    // Valida que o objetivo não é nulo nem vazio. É final porque o construtor a chama.
     public final void setObjetivo(String objetivo)  throws SistemaException {
         if(objetivo == null || objetivo.isBlank()){
             throw new SistemaException("O objetivo da missão é obrigatório.");
@@ -75,15 +78,18 @@ public class Missao implements Serializable {
     }
 
     //só void pq o estado só muda em Sistema
+    //o estado só muda através do Sistema (iniciarMissao e concluirMissao), que valida as regras
     void setEstadoMissao(Estado estadoMissao) {
         this.estadoMissao = estadoMissao;
     }
 
+    //Junta um habitante à equipa (sem null nem repetidos)
     void adicionarParticipante(Habitante h){
         if(h != null && !equipaParticipante.contains(h))
             equipaParticipante.add(h);
     }
     
+    //Tira um habitante da equipa
     void removerParticipante(Habitante h){
         equipaParticipante.remove(h);
     }

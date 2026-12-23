@@ -20,6 +20,7 @@ public class Cientista extends Habitante {
     }
 
     //final porque é chamado pelo construtor
+    //valida que não é nula nem vazia
     public final void setAreaCientifica(String areaCientifica) throws SistemaException {
         if (areaCientifica == null || areaCientifica.isBlank()) {
             throw new SistemaException("A área científica é obrigatória.");
@@ -27,6 +28,7 @@ public class Cientista extends Habitante {
         this.areaCientifica = areaCientifica;
     }
 
+    //implementa o método abstrato de Habitante
     @Override
     public String getProfissao() {
         return "Cientista";
