@@ -39,7 +39,7 @@ public class Sistema implements Serializable {
     //Método construtor
     //cria logo um admin p/ ser possível entrar no sistema
     public Sistema() throws SistemaException {
-        Administrador admin = new Administrador(proximoIdUtilizador, "Admin Principal", "admin@principal.pt", "admin123");
+        Administrador admin = new Administrador(proximoIdUtilizador, "Lara e Patrícia", "lara&patricia@gmail.pt", "larapatricia2027");
         utilizadores.put(admin.getId(), admin); //guarda no mapa
         proximoIdUtilizador++; //avança contador
     }
@@ -104,13 +104,6 @@ public class Sistema implements Serializable {
     }
 
     //métodos de registo utilizadores
-    public void registarAdministrador(String nome, String email, String password) throws SistemaException {
-        verificarEmailDuplicado(email);
-
-        Administrador admin = new Administrador(proximoIdUtilizador, nome, email, password);
-        utilizadores.put(admin.getId(), admin);
-        proximoIdUtilizador++;
-    } //verificar!!!!!!!!!!!!!!!!!!!!!!!!
 
     public Gestor registarGestor(String nome, String email, String password, Colonia colonia) throws SistemaException {
         verificarEmailDuplicado(email);
@@ -201,10 +194,13 @@ public class Sistema implements Serializable {
     }
 
     public void editarColonia(Colonia c, String nome, String planeta) throws SistemaException {
+        if(c == null)
+            throw new SistemaException("Colónia inválida.");
+        
         verificarColoniaDuplicada(nome, planeta, c);
         c.setNomeColonia(nome);
         c.setPlaneta(planeta);
-    }//verificar !!!!!!!!!!!!!!!!!!
+    }
 
     //só se remove colónia vazia
     public void removerColonia(Colonia c) throws SistemaException {
