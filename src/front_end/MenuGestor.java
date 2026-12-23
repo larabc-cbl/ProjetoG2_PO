@@ -108,8 +108,8 @@ public class MenuGestor {
         }
     }
     
-    //método auxiliar: lista as missões do gestor e devolve a escolhida. Devolve null se não há missões, se cancelar (0) ou se o id for inválido.
-    //lista as missões do gestor
+    //método auxiliar: lista as missões do gestor e devolve a escolhida. 
+    //devolve null se não há missões, se cancelar (0) ou se o id for inválido.
     private Missao escolherMissaoGestor() {
         List<Missao> missoes = gestor.getMissoesSupervisionadas();
         //evita pedir id quando não há missões
