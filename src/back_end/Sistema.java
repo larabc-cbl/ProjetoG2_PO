@@ -44,10 +44,7 @@ public class Sistema implements Serializable {
         proximoIdUtilizador++; //avança contador
     }
 
-    
     //Outros métodos
-    
-
     
     //devolve o utilizador autenticado ou lança exceção
     public Autenticavel autenticar(String email, String password) throws SistemaException {
@@ -159,7 +156,9 @@ public class Sistema implements Serializable {
     public void atualizarHabitante(Habitante h, String nome, String email) throws SistemaException {
         if(h == null)
             throw new SistemaException("Habitante inválido.");
-        verificarEmailDuplicado(email);
+        if(email != null && !email.equalsIgnoreCase(h.getEmail()))
+            verificarEmailDuplicado(email);
+        
         h.setEmail(email);
         h.setNome(nome);
     }
@@ -284,7 +283,7 @@ public class Sistema implements Serializable {
         }
 
         m.removerParticipante(h);
-        h.getMissoes().remove(m);
+        h.removerMissao(m);
     }
 
     //passar de PLANEADA para EM_CURSO logo precisa de equipa
@@ -395,7 +394,7 @@ public class Sistema implements Serializable {
     //métodos auxiliares privados
     private void verificarColonia(Colonia colonia) throws SistemaException {
         if (colonia == null || !colonias.containsKey(colonia.getIdColonia())) {
-            throw new SistemaException("Tem de escolher uma colonia para o habitante");
+            throw new SistemaException("Tem de escolher uma colonia válida.");
         }
     }
 

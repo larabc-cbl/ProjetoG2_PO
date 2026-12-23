@@ -34,6 +34,6 @@ public class Cientista extends Habitante {
 
     @Override
     public String toString() {
-        return super.toString() + "Área Científica: " + areaCientifica;
+        return super.toString() + " | Área Científica: " + areaCientifica;
     }
 }

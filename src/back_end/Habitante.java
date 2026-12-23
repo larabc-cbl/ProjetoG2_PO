@@ -58,13 +58,17 @@ public abstract class Habitante extends Utilizador {
             listaDescobertas.add(descoberta);
     }
     
+    void removerMissao(Missao missao) {
+        listaMissoes.remove(missao);
+    }
+    
     
     //abstrato para cada subclasse implementar e dizer qual é a sua profissão
     public abstract String getProfissao();
 
     @Override
     public String toString() {
-        return super.toString() + String.format("Profissão: %s | Missões: %d | Descobertas: %d",
+        return super.toString() + String.format(" | Profissão: %s | Missões: %d | Descobertas: %d",
                 getProfissao(), getMissoesRealizadas(), getDescobertasRegistadas());
     }
 }

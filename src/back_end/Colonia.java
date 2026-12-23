@@ -56,14 +56,14 @@ public class Colonia implements Serializable {
 
     public final void setNomeColonia(String nomeColonia) throws SistemaException{
         if(nomeColonia == null || nomeColonia.isBlank()){
-            throw new SistemaException("O nome da colónia é obrigatótio.");
+            throw new SistemaException("O nome da colónia é obrigatório.");
         }
         this.nomeColonia = nomeColonia;
     }
     
     public final void setPlaneta(String planeta) throws SistemaException{
         if(planeta == null || planeta.isBlank()){
-            throw new SistemaException("O planetaa é obrigatótio.");
+            throw new SistemaException("O planeta é obrigatório.");
         }
         this.planeta = planeta;
     }
@@ -80,11 +80,6 @@ public class Colonia implements Serializable {
     
     void removerHabitante(Habitante h){
         listaHabitantes.remove(h);
-    }
-    
-    void adicionarHabitante(Gestor g) { 
-        if(g != null && !listaGestores.contains(g))
-            listaGestores.add(g);
     }
     
     void removerGestor(Gestor g){

@@ -84,7 +84,7 @@ public class MenuHabitante {
         consola.escrever("Profissão: " + habitante.getProfissao());
         consola.escrever("Missões Realizadas: " + habitante.getMissoesRealizadas());
         consola.escrever("Descobertas Registadas: " + habitante.getDescobertasRegistadas());
-        for(Descoberta d : habitante.getDescobertas()){ //perguntar o que isto faz
+        for(Descoberta d : habitante.getDescobertas()){
             consola.escrever(" - " + d.getInformacao());
         }
     }

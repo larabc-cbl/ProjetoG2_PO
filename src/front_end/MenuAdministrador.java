@@ -155,6 +155,7 @@ public class MenuAdministrador {
             colonia = sistema.procurarColonia(idColonia);
         } catch (NaoEncontradoException e) {
             consola.escreverErro("Erro: " + e.getMessage());
+            return;
         }
 
         consola.escrever("Tipo de Habitante: ");
@@ -179,10 +180,12 @@ public class MenuAdministrador {
         } catch (SistemaException e) {
             consola.escreverErro("Erro: " + e.getMessage());
         }
-    } //verificar
+    }
 
     private void removerHabitante() {
-        listarHabitantes();
+        if(!listarHabitantes())
+                return;
+        
         int id = consola.lerInteiro("Id do habitante a remover (0 para cancelar): ");
         if (id == 0) {
             return;
@@ -197,27 +200,30 @@ public class MenuAdministrador {
         } catch (SistemaException e) {
             consola.escreverErro("Erro: " + e.getMessage());
         }
-    } //verificar
+    }
 
-    private void listarGestores() {
+    private boolean listarGestores() {
         List<Gestor> gestores = sistema.getGestores();
         if (gestores.isEmpty()) {
             consola.escrever("Ainda não existem gestores.");
-            return;
+            return false;
         }
         consola.escrever("\nGestores: ");
         for (Gestor g : gestores) {
             consola.escrever(" " + g);
         }
-    } //verificar
-
+        return true;
+    }
+    
     private void adicionarGestor() {
         if (sistema.getColonias().isEmpty()) {
             consola.escrever("É preciso criar uma colónia primeiro.");
             return;
         }
 
-        listarColonia();
+        if(!listarColonia())
+            return;
+        
         int idColonia = consola.lerInteiro("Id da colónia do novo gestor (0 para cancelar): ");
         if (idColonia == 0) {
             return;
@@ -228,6 +234,7 @@ public class MenuAdministrador {
             colonia = sistema.procurarColonia(idColonia);
         } catch (NaoEncontradoException e) {
             consola.escreverErro("Erro: " + e.getMessage());
+            return;
         }
 
         String nome = consola.lerString("Nome: ");
@@ -240,10 +247,12 @@ public class MenuAdministrador {
         } catch (SistemaException e) {
             consola.escreverErro("Erro: " + e.getMessage());
         }
-    } //verificar
+    }
 
     private void removerGestor() {
-        listarGestores();
+        if(!listarGestores())
+            return;
+        
         int id = consola.lerInteiro("Id do gestor a remover (0 para cancelar): ");
         if (id == 0) {
             return;
@@ -258,19 +267,20 @@ public class MenuAdministrador {
         } catch (SistemaException e) {
             consola.escreverErro("Erro: " + e.getMessage());
         }
-    } //verificar
+    }
 
-    private void listarColonia() {
+    private boolean listarColonia() {
         List<Colonia> colonias = sistema.getColonias();
         if (colonias.isEmpty()) {
             consola.escrever("Ainda não existem colónias.");
-            return;
+            return false;
         }
         consola.escrever("\nColónias: ");
         for (Colonia c : colonias) {
             consola.escrever(" " + c.getInformacao());
         }
-    } //verificar
+        return true;
+    }
 
     private void criarColonia() {
         String nome = consola.lerString("Nome da colónia: ");
@@ -280,12 +290,14 @@ public class MenuAdministrador {
             sistema.registarColonia(nome, planeta);
             consola.escrever("Colónia criada.");
         } catch (SistemaException e) {
-            consola.escrever("Erro: " + e.getMessage());
+            consola.escreverErro("Erro: " + e.getMessage());
         }
-    } //verificar
+    }
 
     private void editarColonia() {
-        listarColonia();
+        if(!listarColonia())
+            return;
+        
         int id = consola.lerInteiro("Id da colónia que quer editar (0 para cancelar): ");
         if (id == 0) {
             return;
@@ -302,10 +314,12 @@ public class MenuAdministrador {
         } catch (SistemaException e) {
             consola.escreverErro("Erro: " + e.getMessage());
         }
-    } //verificar
+    }
 
     private void removerColonia() {
-        listarColonia();
+        if(!listarColonia())
+            return;
+        
         int id = consola.lerInteiro("Id da colónia a remover (0 para cancelar): ");
         if (id == 0) {
             return;
@@ -320,7 +334,7 @@ public class MenuAdministrador {
         } catch (SistemaException e) {
             consola.escreverErro("Erro: " + e.getMessage());
         }
-    } //verificar
+    }
 
     private void monitorizarMissoes() {
         consola.escrever("Colónias: " + sistema.getColonias().size());
@@ -344,6 +358,5 @@ public class MenuAdministrador {
             consola.escrever(" " + m.getInformacao());
         }
     }
-    
-    //verificar
+   
 }
